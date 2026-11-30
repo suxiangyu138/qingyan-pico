@@ -1,10 +1,10 @@
 {
-  "version": "2.2.1",
-  "versionCode": 81,
-  "url": "app-2.2.1.apk",
-  "apkUrl": "https://suxiangyu.top/download/app-2.2.1.apk",
+  "version": "2.2.2",
+  "versionCode": 108,
+  "url": "app-2.2.2.apk",
+  "apkUrl": "https://suxiangyu.top/download/app-2.2.2.apk",
   "size": "约 2 MB",
   "requires": "Android 8.0 及以上",
-  "updated": "2026-11-26",
-  "notes": "链接蓝色高亮并交给系统浏览器；返回键不再直接退出应用"
+  "updated": "2026-11-30",
+  "notes": "默认原生直连；优化输出开关；附件走官方 Files API 并补齐 purpose；文档 100MB、图片 600 张、50 个文件；大量附件发送前费用确认"
 }

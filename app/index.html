@@ -440,8 +440,16 @@ a.tile{text-decoration:none}
   @page{size:A4;margin:0}
   .pdfpage{width:210mm;height:297mm;padding:16mm 15mm 18mm;box-sizing:border-box;background:#fff;page-break-after:always;break-after:page;overflow:hidden}
   .pdfpage:last-child{page-break-after:auto;break-after:auto}
-  .pdfpage h1{font-size:18pt;margin:0 0 6px;text-align:center}
-  .pdfpage h2{font-size:13.5pt;margin:14pt 0 6pt}
+  .pdfpage{position:relative;font-size:11pt;line-height:1.75;color:#111}
+  .pdfpage h1{font-size:18pt;margin:0 0 6px;text-align:center;letter-spacing:.5px}
+  .pdfpage table{width:100%;table-layout:fixed;border-collapse:collapse;margin:6pt 0}
+  .pdfpage th,.pdfpage td{border:1px solid #bbb;padding:3pt 5pt;word-break:break-word;font-size:9.5pt}
+  .pdfpage th{background:#f3f3f5}
+  .pdfpage pre{white-space:pre-wrap;word-break:break-word;background:#f7f7f8;border:1px solid #e2e2e4;padding:6pt;font-size:9pt;line-height:1.55}
+  .pdfpage code{font-size:9.5pt}
+  .pdfpage img{max-width:100%;height:auto}
+  .pdfpage .pgnum{position:absolute;left:0;right:0;bottom:8mm;text-align:center;font-size:8.5pt;color:#888}
+  .pdfpage h2{font-size:13pt;margin:16pt 0 6pt;border-bottom:1px solid #e4e4e6;padding-bottom:3pt;break-after:avoid}
   .pdfpage h3{font-size:11.5pt;margin:10pt 0 4pt}
   .pdfpage p{margin:5pt 0}
   .pdfpage ul,.pdfpage ol{margin:5pt 0;padding-left:16pt}
@@ -506,7 +514,7 @@ a.tile{text-decoration:none}
     <button class="iconbtn" id="btnMenu" aria-label="会话">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
-    <div class="title"><span id="chatTitle">轻言</span><span class="tsub" id="topVer">v2.2.1</span></div>
+    <div class="title"><span id="chatTitle">轻言</span><span class="tsub" id="topVer">v2.2.2</span></div>
     <button class="bal" id="balance" title="余额">¥—</button>
     <button class="iconbtn" id="btnIncog" aria-label="匿名对话">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 20L20 4"/></svg>
@@ -597,7 +605,7 @@ a.tile{text-decoration:none}
       <span data-i18n="about">关于作者</span>
       <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
     </button>
-    <div class="author"><span data-i18n="author">轻言 Pico</span> · <span id="verLabel">v2.2.1</span></div>
+    <div class="author"><span data-i18n="author">轻言 Pico</span> · <span id="verLabel">v2.2.2</span></div>
   </div>
 </aside>
 
@@ -647,8 +655,8 @@ a.tile{text-decoration:none}
   </div>
   <div class="field">
     <div class="mswitch" style="margin-bottom:0">
-      <span><b data-i18n="nativeMode">一键原生</b><em data-i18n="nativeModeDesc">只发送对话与记忆，不加本项目写的任何系统提示词，接近官方客户端</em></span>
-      <label class="switch"><input type="checkbox" id="nativeOn"><i></i></label>
+      <span><b data-i18n="enhanceMode">优化输出</b><em data-i18n="enhanceModeDesc">开启后统一排版与公式渲染，输出更稳定、更易读；关闭则直接使用官方接口的原生风格</em></span>
+      <label class="switch"><input type="checkbox" id="enhanceOn"><i></i></label>
     </div>
   </div>
   <div class="field">
@@ -691,6 +699,34 @@ a.tile{text-decoration:none}
   </div>
 </div>
 
+<div class="sheet" id="costWarnSheet">
+  <div class="bar"></div>
+  <h2>这次请求可能很贵</h2>
+  <div id="costWarnBody" style="font-size:13px;line-height:1.9;margin:6px 0 14px"></div>
+  <button class="primary" id="costGo" style="width:100%;margin-bottom:8px">继续发送</button>
+  <button class="mini" id="costCancel" style="width:100%">取消，我先调整附件</button>
+</div>
+
+<div class="sheet" id="tooLongSheet">
+  <div class="bar"></div>
+  <h2>内容超出单次上限</h2>
+  <div style="font-size:12.5px;color:var(--muted);line-height:1.85;margin:2px 0 14px">
+    这次请求的输入超过了接口单次 32768 tokens 的上限，多半是附件太大或一次带了多个文档。
+    可以只发问题、或让我逐份读完后汇总再回答。
+  </div>
+  <button class="tile" id="tooLongBatch" style="margin-bottom:8px">逐份读取附件再回答</button>
+  <button class="tile" id="tooLongDrop" style="margin-bottom:8px">去掉附件，重发这个问题</button>
+  <div class="sheetfoot"><button class="primary" id="tooLongClose">取消</button></div>
+</div>
+
+<div class="sheet" id="batchSheet">
+  <div class="bar"></div>
+  <h2>文档正在处理中</h2>
+  <div id="batchStep" style="font-size:12.5px;line-height:1.8;margin:4px 0 14px;color:var(--fg)"></div>
+  <div style="height:4px;border-radius:2px;background:var(--soft);overflow:hidden;margin-bottom:16px"><i id="batchBar" style="display:block;height:100%;width:0;background:var(--fg);transition:width .3s"></i></div>
+  <div class="sheetfoot"><button class="primary" id="batchCancel">取消</button></div>
+</div>
+
 <div class="sheet" id="projMenuSheet">
   <div class="bar"></div>
   <h2 id="pmTitle">项目</h2>
@@ -718,16 +754,16 @@ a.tile{text-decoration:none}
   </div>
   <div class="field">
     <label>项目背景</label>
-    <textarea id="pmDesc" rows="2" maxlength="300" placeholder="这个项目要解决什么，写给 AI 看的背景"></textarea>
+    <textarea id="pmDesc" rows="2" maxlength="2000" placeholder="这个项目要解决什么，写给 AI 看的背景"></textarea>
   </div>
   <div class="field">
     <label>项目规范</label>
-    <textarea id="pmRules" rows="3" maxlength="600" placeholder="回答风格、必须遵守的约定、禁止事项"></textarea>
+    <textarea id="pmRules" rows="3" maxlength="20000" placeholder="回答风格、必须遵守的约定、禁止事项"></textarea>
   </div>
   <div class="field">
     <label>项目记忆</label>
     <div class="row" style="margin-bottom:8px">
-      <input id="pmMemIn" placeholder="补充一条长期记忆" style="flex:1">
+      <input id="pmMemIn" placeholder="补充一条长期记忆" maxlength="20000" style="flex:1">
       <button class="mini" id="pmMemAdd">添加</button>
     </div>
     <div id="pmMemList"></div>
@@ -763,7 +799,7 @@ a.tile{text-decoration:none}
   <div class="bar"></div>
   <div class="shhead"><h2 data-i18n="memory">记忆</h2><label class="switch"><input type="checkbox" id="memOn"><i></i></label></div>
   <div class="mswitch"><span><b data-i18n="autoMem">自动识别</b><em data-i18n="autoMemDesc">聊天里说「记住…」「添加记忆…」就会自动存</em></span><label class="switch"><input type="checkbox" id="autoMem"><i></i></label></div>
-  <div class="field"><div class="row"><input id="memInput" data-i18n-ph="memPh" placeholder="写一条想让 AI 记住的事" maxlength="200"><button class="mini" id="memAdd" data-i18n="add">添加</button></div></div>
+  <div class="field"><div class="row"><input id="memInput" data-i18n-ph="memPh" placeholder="写一条想让 AI 记住的事" maxlength="20000"><button class="mini" id="memAdd" data-i18n="add">添加</button></div></div>
   <div id="memList"></div>
   <div style="font-size:11.5px;color:var(--muted);line-height:1.8;margin-top:12px" data-i18n="memHint">开启后每次对话都会读取；关闭则不读取，仍可查看和编辑。聊天里说「帮我保存这个记忆」会自动归纳后加进来。</div>
 </div>
@@ -771,7 +807,8 @@ a.tile{text-decoration:none}
 <div class="sheet" id="perSheet">
   <div class="bar"></div>
   <div class="shhead"><h2 data-i18n="personal">个性化</h2><label class="switch"><input type="checkbox" id="perOn"><i></i></label></div>
-  <textarea id="perText" data-i18n-ph="personalPh" placeholder="比如：我是计算机专业大三，方向 Java 后端；回答用中文，先给结论，代码简洁不写注释；不要用 emoji。"></textarea>
+  <textarea id="perText" maxlength="20000" data-i18n-ph="personalPh" placeholder="比如：我是计算机专业大三，方向 Java 后端；回答用中文，先给结论，代码简洁不写注释；不要用 emoji。"></textarea>
+  <div style="text-align:right;font-size:10.5px;color:var(--muted);margin:-4px 0 10px" id="perCount">0 / 20000</div>
   <button class="primary" id="perSave" data-i18n="save">保存</button>
 </div>
 
@@ -809,8 +846,8 @@ a.tile{text-decoration:none}
   </div>
   <div class="field">
     <label data-i18n="rolePromptLabel">提示词</label>
-    <textarea id="rolePromptIn" maxlength="2000" data-i18n-ph="rolePromptPh" placeholder="你是一名大厂技术面试官，一次只问一个问题……"></textarea>
-    <div style="text-align:right;font-size:10.5px;color:var(--muted)" id="roleCount">0 / 2000</div>
+    <textarea id="rolePromptIn" maxlength="20000" data-i18n-ph="rolePromptPh" placeholder="你是一名大厂技术面试官，一次只问一个问题……"></textarea>
+    <div style="text-align:right;font-size:10.5px;color:var(--muted)" id="roleCount">0 / 20000</div>
   </div>
   <div class="gmini" style="text-decoration:none;margin:0 0 12px" data-i18n="roleTip">这段文字会加入系统提示词，每次对话都会发送，写得越长费用越高。</div>
   <div style="display:flex;gap:8px">
@@ -981,7 +1018,7 @@ a.tile{text-decoration:none}
   <div class="about-row"><b data-i18n="email">邮箱</b><a href="mailto:suxiangyu_dev@foxmail.com">suxiangyu_dev@foxmail.com</a><button class="copybtn" id="copyMail" data-i18n="copy">复制</button></div>
   <div class="about-row"><b>GitHub</b><a href="https://github.com/suxiangyu138" target="_blank" rel="noopener">suxiangyu138</a></div>
   <div class="about-row"><b>Gitee</b><a href="https://gitee.com/suxiangyu138" target="_blank" rel="noopener">suxiangyu138</a></div>
-  <div class="about-row"><b data-i18n="version">版本</b><span id="aboutVer">v2.2.1</span></div>
+  <div class="about-row"><b data-i18n="version">版本</b><span id="aboutVer">v2.2.2</span></div>
   <button class="mini" id="btnForceUpdate" style="width:100%;margin-top:10px" data-i18n="forceUpdate">刷新到最新版</button>
   <div class="about-note" id="bootInfo" style="font-size:10px;opacity:.7"></div>
   <div class="about-note" data-i18n="aboutNote">个人开发版本，与 DeepSeek 官方无关，仅供社区自用参考。有问题或建议，发邮件到 suxiangyu_dev@foxmail.com，或在仓库提 issue。</div>
@@ -1003,7 +1040,7 @@ a.tile{text-decoration:none}
 (function(){
 "use strict";
 const $=s=>document.querySelector(s);
-const APP_VER='2.2.1';
+const APP_VER='2.2.2';
 const T_BOOT=performance.now();
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 if(IS_IOS)document.documentElement.classList.add('ios');
@@ -1023,7 +1060,7 @@ zh:{
   greetSub:'今天想聊点什么',userName:'朋友',chatsEmpty:'还没有对话',
   gToday:'今天',gYesterday:'昨天',gWeek:'7 天内',gEarlier:'更早',
   metaIn:'输入',metaHit:'缓存命中',metaOut:'输出',metaThink:'思考',thisChat:'本对话',
-  loading:'加载中…',forceUpdate:'刷新到最新版',forceAsk:'会清掉界面缓存并重新加载，需要 dsh-go 正在运行，否则会打不开。对话和 Key 不会丢。',optCamera:'拍照',optGallery:'相册',optFile:'文件',uploading:'处理中',uploadFail:'文件处理失败',tooBig:'文件超过 30MB',unsupported:'这个格式暂时不支持',waitUpload:'文件还在处理中',fileAsk:'看看这个文件',exportTitle:'导出这条回答',exportTxt:'纯文本',exported:'已导出',exportShare:'导出',exportHint:'Markdown 保留格式；纯文本去掉标记；PDF 走系统打印，在弹出的面板里选「另存为 PDF」。',pin:'置顶',usage:'用量',uToday:'今日',uMonth:'本月',uTotal:'总计',uBal:'余额',uExport:'导出 CSV',usageNote:'总计为本机累计，删会话、换版本、清缓存都不会清零；金额按接口返回的用量估算，以官方账单为准。',uEmpty:'还没有可统计的记录',uiScale:'界面缩放',cont:'继续',provider:'服务商',custom:'自定义',baseUrl:'接口地址',modelName:'模型名',providerKey:'该服务商 Key（留空用上面那把）',storage:'存储',storageText:'文本数据',chatsUnit:' 个会话',storageImg:'图片缓存',storageFiles:'张图片',clearImg:'清理图片缓存',cleared:'已清理',loadMore:'加载更早的消息',saveImg:'保存图片',importTitle:'导入对话',importZip:'这是压缩包，请先解压再选择里面的 json 文件',importZipOld:'当前浏览器版本太旧，无法直接解压，请先解压后再选 JSON',importZipBad:'这个压缩包里没有找到 chat_sessions 会话文件',importZipAsk:'压缩包里有 %s 个会话，解压后约 %s MB。会全部导入，占用的本机空间也是这个量级，导入过程中不要锁屏。继续吗？',importZipBusy:'正在导入 %s / %s',importZipDone:'导入完成：新增 %s，跳过或失败 %s',pasteAdd:'已粘贴 %s 张图片',mmdFail:'这段图表代码 mermaid 解析不了，已按原样显示',mmdRetry:'重新渲染',mmdDrawing:'正在重新绘制…',updLatest:'已是最新版本',updFail:'检查更新失败，请检查网络',updAsk:'发现新版本 %s，当前 %s。立即刷新？',updRefreshing:'正在更新…',importZipRest:'，其余因本地空间不足未导入',importDone:'导入完成：新增 ',importSkip:'，跳过 ',importHelp:'支持本应用备份 JSON，或 DeepSeek 客户端导出的 chat_sessions/*.json（可多选）',deleted:'已删除',backup:'导出备份',restore:'导入备份',restoreAsk:'导入会覆盖当前全部对话与设置，确定继续？',restored:'已恢复',backupDone:'备份已导出',backupFail:'备份文件解析失败',searchPh:'搜索对话',noResult:'没有匹配的对话',updating:'正在刷新缓存…',updatedTo:'已更新到 ',unpin:'取消置顶',lock:'锁定',unlock:'取消锁定',delChat:'删除对话',protectedHint:'置顶或锁定的对话不能删除',tagPin:'置顶',tagLock:'锁定',ctx:'上下文',sources:'参考来源',memSaved:'已存入记忆：',thinking:'正在深度思考…',thinkTitle:'推理强度',thinkOff:'关闭',thinkOffDesc:'直接回答，最快，适合闲聊和查资料',thinkLow:'低',thinkLowDesc:'简单推理，几秒出结果，最省 token',thinkHigh:'高',thinkHighDesc:'官方默认档，多数问题够用',thinkMax:'最高',thinkMaxDesc:'复杂推导、写代码、算题，更慢但更完整',incogTitle:'匿名对话',incogSub:'关闭即消失',incogOn:'已进入匿名对话，退出后不会保留',incogExitAsk:'这段对话不会保留，确定退出？',incogGone:'匿名对话已清空',incogHint:'本对话不保存、不进历史、不写入记忆；会读取你的个性化与长期记忆。退出后无法找回',ovTook:'用时 ',ovCacheHit:'命中',ovSub:'共 %s 字，本次生成按 token 计费',ovStep1:'正在整理上下文',ovStep2:'正在提炼要点',ovStep3:'正在排版',ovHintLoading:'生成中，请稍候',ovHintReady:'选一个格式，保存到手机',ovEmpty:'没有生成内容，请重试',ovFailed:'生成失败，可点右上角重新生成',ovNoMsgs:'这段对话还没有内容',ovMsgUnit:' 条消息',ovSysPrompt:'你是一位资深的技术会议记录整理者，只做归纳，不新增事实、不做评价、不补充对话里没有的信息。任务是把对话整理成一份可以直接归档的中文概览。\n\n严格按下面的结构输出，使用 Markdown：\n# 对话概览：<一句话主题，12 字以内>\n## 一、背景与目标\n## 二、核心结论\n## 三、分点要点\n## 四、关键数据与定义\n## 五、待办与后续\n## 六、附注\n\n写作规则：\n1. 每个二级标题下的内容用无序列表或有序列表，二级标题必须带中文序号，缺内容的章节整节省略，不要写“暂无”。\n2. 核心结论给 3 到 6 条，每条一句话，不超过 40 字，直接写结论，不写推导过程。\n3. 分点要点按主题拆成 2 到 5 组，每组用 ### 三级标题（写主题名，不带序号），组内 2 到 5 条。\n4. 关键数据与定义只收录对话中出现过的数字、版本号、参数、命令、术语，没有就省略本节。\n5. 待办与后续写明确的下一步动作，以动词开头；没有就省略本节。\n6. 全篇使用陈述句，禁止出现“用户说”“助手回答”“我”“你”这类第一二人称。\n7. 不要复述对话原文，不要出现“总之”“综上”“以上就是”“希望对你有所帮助”这类套话。\n8. 专有名词、代码标识符、版本号保持原样，不要翻译或改写。\n9. 全篇控制在 400 到 900 字，宁可少写也不要为凑字数重复。',ovUserPrompt:'下面是这段对话的完整内容（共 %s 条消息）。请按规则输出概览文档，从一级标题开始，直接输出正文，不要任何前言、解释或结语。\n\n',ovEditBtn:'编辑',ovPreview:'预览',chatsUnit:' 个对话',projects:'项目',newProject:'新建',projNew:'新建项目',projRename:'重命名项目',projName:'项目名称',projDesc:'简介（可选）',projSaved:'项目已保存',projNeedName:'给项目起个名字',projEmpty:'还没有项目。新建一个，把相关的对话放进去，共享一段项目记忆。',projUntitled:'未命名项目',projNoChats:'这个项目还没有对话',projChatCreated:'已在该项目下新建对话',projDelete:'删除项目',projDelAsk:'删除这个项目？里面的对话会保留，变回未分组。',projDeleted:'项目已删除',projMemBtn:'项目记忆',projMemDesc:'在本项目的对话里说「记住…」会存到这里，供所有子对话共用',projMemAuto:'自动收录',projMemEmpty:'还没有项目记忆',projMenuAsk:'项目操作',branchTag:'分支',branchMade:'已从这条消息创建分支',ovMenu:'导出概览',nativeMode:'一键原生',nativeModeDesc:'只发送对话与记忆，不加项目内任何系统提示词，接近官方客户端',nativeOnTip:'已切到原生模式，下一条生效',nativeOffTip:'已恢复增强模式',nativeRoleTip:'一键原生已开启，角色不生效',roleTitle:'角色',roleNew:'新建角色',roleEdit:'编辑角色',roleNone:'不使用角色',roleNoneDesc:'按默认方式回答，不附加任何设定',roleEmpty:'还没有角色。新建一个，写上你希望它扮演的身份与规则，保存后就能给任意对话使用。',roleNameLabel:'名称',roleNamePh:'例如：Java 面试官',rolePromptLabel:'提示词',rolePromptPh:'你是一名大厂技术面试官，一次只问一个问题……',roleTip:'这段文字会加入系统提示词，每次对话都会发送，写得越长费用越高。',roleNote:'角色只作用于当前对话，随时可以切换或关闭。',roleSaved:'角色已保存',roleOn:'已启用角色：',roleOff:'已关闭角色',roleNeedName:'给角色起个名字',roleNeedPrompt:'提示词不能为空',roleDelAsk:'删除这个角色？用过它的对话会变回默认。',thinkNote:'官方只有低、高、最高三档，默认高。越高推理 token 越多，费用越高；改完对下一条消息生效。',thought:'已深度思考',
+  loading:'加载中…',forceUpdate:'刷新到最新版',forceAsk:'会清掉界面缓存并重新加载，需要 dsh-go 正在运行，否则会打不开。对话和 Key 不会丢。',optCamera:'拍照',optGallery:'相册',optFile:'文件',uploading:'处理中',uploadFail:'文件处理失败',tooBig:'文件超过 30MB',unsupported:'这个格式暂时不支持',waitUpload:'文件还在处理中',fileAsk:'看看这个文件',exportTitle:'导出这条回答',exportTxt:'纯文本',exported:'已导出',exportShare:'导出',exportHint:'Markdown 保留格式；纯文本去掉标记；PDF 走系统打印，在弹出的面板里选「另存为 PDF」。',pin:'置顶',usage:'用量',uToday:'今日',uMonth:'本月',uTotal:'总计',uBal:'余额',uExport:'导出 CSV',usageNote:'总计为本机累计，删会话、换版本、清缓存都不会清零；金额按接口返回的用量估算，以官方账单为准。',uEmpty:'还没有可统计的记录',uiScale:'界面缩放',cont:'继续',provider:'服务商',custom:'自定义',baseUrl:'接口地址',modelName:'模型名',providerKey:'该服务商 Key（留空用上面那把）',storage:'存储',storageText:'文本数据',chatsUnit:' 个会话',storageImg:'图片缓存',storageFiles:'张图片',clearImg:'清理图片缓存',cleared:'已清理',loadMore:'加载更早的消息',saveImg:'保存图片',importTitle:'导入对话',importZip:'这是压缩包，请先解压再选择里面的 json 文件',importZipOld:'当前浏览器版本太旧，无法直接解压，请先解压后再选 JSON',importZipBad:'这个压缩包里没有找到 chat_sessions 会话文件',importZipAsk:'压缩包里有 %s 个会话，解压后约 %s MB。会全部导入，占用的本机空间也是这个量级，导入过程中不要锁屏。继续吗？',importZipBusy:'正在导入 %s / %s',importZipDone:'导入完成：新增 %s，跳过或失败 %s',pasteAdd:'已粘贴 %s 张图片',mmdFail:'这段图表代码 mermaid 解析不了，已按原样显示',mmdRetry:'重新渲染',mmdDrawing:'正在重新绘制…',updLatest:'已是最新版本',updFail:'检查更新失败，请检查网络',updAsk:'发现新版本 %s，当前 %s。立即刷新？',updRefreshing:'正在更新…',importZipRest:'，其余因本地空间不足未导入',importDone:'导入完成：新增 ',importSkip:'，跳过 ',importHelp:'支持本应用备份 JSON，或 DeepSeek 客户端导出的 chat_sessions/*.json（可多选）',deleted:'已删除',backup:'导出备份',restore:'导入备份',restoreAsk:'导入会覆盖当前全部对话与设置，确定继续？',restored:'已恢复',backupDone:'备份已导出',backupFail:'备份文件解析失败',searchPh:'搜索对话',noResult:'没有匹配的对话',updating:'正在刷新缓存…',updatedTo:'已更新到 ',unpin:'取消置顶',lock:'锁定',unlock:'取消锁定',delChat:'删除对话',protectedHint:'置顶或锁定的对话不能删除',tagPin:'置顶',tagLock:'锁定',ctx:'上下文',sources:'参考来源',memSaved:'已存入记忆：',thinking:'正在深度思考…',thinkTitle:'推理强度',thinkOff:'关闭',thinkOffDesc:'直接回答，最快，适合闲聊和查资料',thinkLow:'低',thinkLowDesc:'简单推理，几秒出结果，最省 token',thinkHigh:'高',thinkHighDesc:'官方默认档，多数问题够用',thinkMax:'最高',thinkMaxDesc:'复杂推导、写代码、算题，更慢但更完整',incogTitle:'匿名对话',incogSub:'关闭即消失',incogOn:'已进入匿名对话，退出后不会保留',incogExitAsk:'这段对话不会保留，确定退出？',incogGone:'匿名对话已清空',incogHint:'本对话不保存、不进历史、不写入记忆；会读取你的个性化与长期记忆。退出后无法找回',ovTook:'用时 ',ovCacheHit:'命中',ovSub:'共 %s 字，本次生成按 token 计费',ovStep1:'正在整理上下文',ovStep2:'正在提炼要点',ovStep3:'正在排版',ovHintLoading:'生成中，请稍候',ovHintReady:'选一个格式，保存到手机',ovEmpty:'没有生成内容，请重试',ovFailed:'生成失败，可点右上角重新生成',ovNoMsgs:'这段对话还没有内容',ovMsgUnit:' 条消息',ovSysPrompt:'你是一位资深的技术会议记录整理者，只做归纳，不新增事实、不做评价、不补充对话里没有的信息。任务是把对话整理成一份可以直接归档的中文概览。\n\n严格按下面的结构输出，使用 Markdown：\n# 对话概览：<一句话主题，12 字以内>\n## 一、背景与目标\n## 二、核心结论\n## 三、分点要点\n## 四、关键数据与定义\n## 五、待办与后续\n## 六、附注\n\n写作规则：\n1. 每个二级标题下的内容用无序列表或有序列表，二级标题必须带中文序号，缺内容的章节整节省略，不要写“暂无”。\n2. 核心结论给 3 到 6 条，每条一句话，不超过 40 字，直接写结论，不写推导过程。\n3. 分点要点按主题拆成 2 到 5 组，每组用 ### 三级标题（写主题名，不带序号），组内 2 到 5 条。\n4. 关键数据与定义只收录对话中出现过的数字、版本号、参数、命令、术语，没有就省略本节。\n5. 待办与后续写明确的下一步动作，以动词开头；没有就省略本节。\n6. 全篇使用陈述句，禁止出现“用户说”“助手回答”“我”“你”这类第一二人称。\n7. 不要复述对话原文，不要出现“总之”“综上”“以上就是”“希望对你有所帮助”这类套话。\n8. 专有名词、代码标识符、版本号保持原样，不要翻译或改写。\n9. 全篇控制在 400 到 900 字，宁可少写也不要为凑字数重复。',ovUserPrompt:'下面是这段对话的完整内容（共 %s 条消息）。请按规则输出概览文档，从一级标题开始，直接输出正文，不要任何前言、解释或结语。\n\n',ovEditBtn:'编辑',ovPreview:'预览',chatsUnit:' 个对话',projects:'项目',newProject:'新建',projNew:'新建项目',projRename:'重命名项目',projName:'项目名称',projDesc:'简介（可选）',projSaved:'项目已保存',projNeedName:'给项目起个名字',projEmpty:'还没有项目。新建一个，把相关的对话放进去，共享一段项目记忆。',projUntitled:'未命名项目',projNoChats:'这个项目还没有对话',projChatCreated:'已在该项目下新建对话',projDelete:'删除项目',projDelAsk:'删除这个项目？里面的对话会保留，变回未分组。',projDeleted:'项目已删除',projMemBtn:'项目记忆',projMemDesc:'在本项目的对话里说「记住…」会存到这里，供所有子对话共用',projMemAuto:'自动收录',projMemEmpty:'还没有项目记忆',projMenuAsk:'项目操作',branchTag:'分支',branchMade:'已从这条消息创建分支',ovMenu:'导出概览',pdfModeLabel:'PDF 处理方式',pdfModeAuto:'自动',pdfModeUp:'直接上传',pdfModeLocal:'本地读字',pdfModeHint:'直接上传保留排版与图片，但受单次 32768 tokens 限制；本地读字不限大小，只读文字层。',enhanceMode:'优化输出',enhanceModeDesc:'开启后统一排版与公式渲染，输出更稳定、更易读；关闭则直接使用官方接口的原生风格',enhanceOnTip:'已开启优化输出，下一条生效',enhanceOffTip:'已关闭，恢复官方原生风格',nativeModeDesc:'只发送对话与你的设定（个性化、记忆、项目、角色），不加本项目写的系统提示词',nativeOnTip:'已切到原生模式，下一条生效',nativeOffTip:'已恢复增强模式',nativeRoleTip:'一键原生已开启，角色不生效',roleTitle:'角色',roleNew:'新建角色',roleEdit:'编辑角色',roleNone:'不使用角色',roleNoneDesc:'按默认方式回答，不附加任何设定',roleEmpty:'还没有角色。新建一个，写上你希望它扮演的身份与规则，保存后就能给任意对话使用。',roleNameLabel:'名称',roleNamePh:'例如：Java 面试官',rolePromptLabel:'提示词',rolePromptPh:'你是一名大厂技术面试官，一次只问一个问题……',roleTip:'这段文字会加入系统提示词，每次对话都会发送，写得越长费用越高。',roleNote:'角色只作用于当前对话，随时可以切换或关闭。',roleSaved:'角色已保存',roleOn:'已启用角色：',roleOff:'已关闭角色',roleNeedName:'给角色起个名字',roleNeedPrompt:'提示词不能为空',roleDelAsk:'删除这个角色？用过它的对话会变回默认。',thinkNote:'官方只有低、高、最高三档，默认高。越高推理 token 越多，费用越高；改完对下一条消息生效。',thought:'已深度思考',
   searchNow:'正在联网搜索：',openNow:'正在打开网页：',findNow:'正在网页内查找：',readNow:'正在阅读链接：',toolNow:'正在调用联网能力…',
   stopped:'（已停止）',netErr:'网络错误，请重试',reqFail:'请求失败（',keyBad:'API Key 无效或已过期',noBalance:'账户余额不足',
   tooOften:'请求太频繁或并发超限，稍后再试',genFail:'生成失败',
@@ -1031,7 +1068,7 @@ zh:{
   selectedN:'已选 ',saved:'已保存',cleared:'已清空',pasted:'已粘贴',clipEmpty:'剪贴板是空的',clipFail:'读取剪贴板失败，请手动输入',
   copied:'已复制',copiedAll:'全文已复制',copiedMd:'Markdown 已复制',memDup:'这条记忆已经有了',memOn:'已开启自动识别记忆',memOff:'已关闭自动识别记忆',
   memDone:'已存入记忆：',persSaved:'个性化已保存',switched:'已切换到 ',imgOnly:'图片',imgFlash:'图片由 V4.1 Flash 识别',
-  maxImg:'数量已达上限',imgFail:'这张图片读取失败',storageFull:'本地空间不足，最早的图片已清理',searchBill:'联网搜索由 DeepSeek 服务端完成，按 Token 计费',
+  pdfSplit:'已按页拆成 %s 份，逐份阅读后汇总回答',pdfTextDone:'已读取 %s 页，共 %s 字，将分段提炼后回答',docxTextDone:'已读取文档 %s 字，将分段提炼后回答',pdfChunkReading:'正在读取片段 %s / %s：%s',splitUploadFail:'有 %s 份切片上传失败',splitUploadReason:'重试失败后可点标签上的 × 移除，再重新选文件',uploadFailedRetry:'有附件上传失败，请移除后重试',attachTooBig:'文件过大，暂不支持上传，请拆分后再试',attachTooBigSize:'文件超过 8 MB 上限（当前 %s MB），过大不支持上传，请拆分后再试',attachTooLong:'文档约 %s 千字、%s tokens，超过单次 3.2 万上限，请拆分或导出更小的文件',maxFiles:'单条消息最多 50 个附件',batchNoFiles:'这条消息没有附件',batchReading:'正在读取 %s / %s：%s',batchEmpty:'没有从附件里提取到内容',batchMerging:'正在合并摘要 %s / %s',docProcessing:'文档正在处理中…',docReady:'文档已就绪，可以直接提问',batchFail:'逐份读取失败：',maxImg:'数量已达上限',imgFail:'这张图片读取失败',storageFull:'本地空间不足，最早的图片已清理',searchBill:'联网搜索由 DeepSeek 服务端完成，按 Token 计费',
   openInBrowser:'地址已复制，粘贴到 Chrome 打开',installTip:'请用浏览器菜单里的「添加到主屏幕」',newTitle:'新对话',imgAsk:'看看这张图片',
   on:'开启 · ',onSet:'开启 · 已设置',onUnset:'开启 · 未设置',off:'已关闭',count:' 条',sec:' 秒）',
   modelFlash:'日常首选，快、便宜，支持图片',modelPro:'更强推理，复杂问题更稳，略慢略贵',
@@ -1066,7 +1103,7 @@ en:{
   greetSub:"What's on your mind",userName:'Suxiangyu',chatsEmpty:'No chats yet',
   gToday:'Today',gYesterday:'Yesterday',gWeek:'Previous 7 days',gEarlier:'Earlier',
   metaIn:'In',metaHit:'cached',metaOut:'Out',metaThink:'Thinking',thisChat:'This chat',
-  loading:'Loading…',forceUpdate:'Reload latest version',forceAsk:'Clears the UI cache and reloads. dsh-go must be running or the page will fail. Chats and keys are kept.',optCamera:'Camera',optGallery:'Photos',optFile:'File',uploading:'Processing',uploadFail:'Upload failed',tooBig:'File is over 30MB',unsupported:'Unsupported format',waitUpload:'File is still processing',fileAsk:'Check this file',exportTitle:'Export this answer',exportTxt:'Plain text',exported:'Exported',exportShare:'Export',exportHint:'Markdown keeps formatting; plain text strips markers; PDF uses the system print dialog and pick Save as PDF.',pin:'Pin',usage:'Usage',uToday:'Today',uMonth:'Month',uTotal:'All time',uBal:'Balance',uExport:'Export CSV',usageNote:'The all-time total is kept on this device and never resets when chats are deleted. Amounts are estimated from returned usage; the official bill prevails.',uEmpty:'No usage recorded yet',uiScale:'UI scale',cont:'Continue',provider:'Provider',custom:'Custom',baseUrl:'Base URL',modelName:'Model',providerKey:'Provider key (blank = above)',storage:'Storage',storageText:'Text data',chatsUnit:' chats',storageImg:'Image cache',storageFiles:' images',clearImg:'Clear image cache',cleared:'Cleared',loadMore:'Load earlier messages',saveImg:'Save image',importTitle:'Imported chat',importZip:'That is a zip file. Unzip it and pick the json files inside.',importZipOld:'This browser cannot unzip. Please unzip and pick the JSON files.',importZipBad:'No chat_sessions JSON found in this zip',importZipAsk:'This zip has %s sessions, about %s MB unpacked. All of them will be imported and take the same amount of local space. Keep the screen on during import. Continue?',importZipBusy:'Importing %s / %s',importZipDone:'Imported %s, skipped or failed %s',pasteAdd:'Pasted %s image(s)',mmdFail:'Mermaid could not parse this diagram, showing the source',mmdRetry:'Render again',mmdDrawing:'Redrawing…',updLatest:'Already up to date',updFail:'Update check failed, check your network',updAsk:'New version %s found, current %s. Refresh now?',updRefreshing:'Updating…',importZipRest:', the rest skipped for lack of space',importDone:'Imported: ',importSkip:', skipped ',importHelp:'Supports this app backup JSON, or chat_sessions/*.json exported from DeepSeek (multi-select)',deleted:'Deleted',backup:'Export backup',restore:'Import backup',restoreAsk:'Importing replaces all chats and settings. Continue?',restored:'Restored',backupDone:'Backup exported',backupFail:'Invalid backup file',searchPh:'Search chats',noResult:'No matching chats',updating:'Clearing cache…',updatedTo:'Updated to ',unpin:'Unpin',lock:'Lock',unlock:'Unlock',delChat:'Delete chat',protectedHint:'Pinned or locked chats cannot be deleted',tagPin:'Pinned',tagLock:'Locked',ctx:'Context',sources:'Sources',memSaved:'Saved to memory: ',thinking:'Thinking…',thinkTitle:'Reasoning effort',thinkOff:'Off',thinkOffDesc:'Answer directly, fastest for chat and lookups',thinkLow:'Low',thinkLowDesc:'Light reasoning, cheapest',thinkHigh:'High',thinkHighDesc:'API default, enough for most questions',thinkMax:'Max',thinkMaxDesc:'Hard derivations, code, math. Slower but more complete',incogTitle:'Incognito',incogSub:'gone when closed',incogOn:'Incognito on. Nothing is kept after you leave.',incogExitAsk:'This chat will not be kept. Leave?',incogGone:'Incognito chat cleared',incogHint:'Not saved, not listed, and nothing new is written to memory. Your persona and saved memories are still used. Gone once you leave.',ovTook:'took ',ovCacheHit:'cached',ovSub:'%s characters; this generation is billed by tokens',ovStep1:'Reading the conversation',ovStep2:'Condensing the key points',ovStep3:'Typesetting',ovHintLoading:'Generating, please wait',ovHintReady:'Pick a format to save to your phone',ovEmpty:'Nothing generated, try again',ovFailed:'Generation failed, tap retry at the top right',ovNoMsgs:'This conversation is empty',ovMsgUnit:' messages',ovSysPrompt:'You are a senior technical meeting-minutes editor. Summarise only; never add facts, opinions or details absent from the conversation. Produce a finished English overview that can be filed as-is.\n\nFollow this structure exactly in Markdown:\n# Conversation overview: <topic, max 8 words>\n## 1. Background and goal\n## 2. Key conclusions\n## 3. Detailed points\n## 4. Numbers and definitions\n## 5. Next steps\n## 6. Notes\n\nRules:\n1. Each numbered section uses bullet or ordered lists. Omit a section entirely when it has no content; never write none or not applicable.\n2. Key conclusions: 3 to 6 one-sentence items, max 30 words each, state the conclusion only.\n3. Detailed points: 2 to 5 groups, each with a ### heading naming the topic, 2 to 5 bullets per group.\n4. Numbers and definitions: only figures, versions, parameters, commands and terms that actually appear; omit the section if none.\n5. Next steps: concrete actions starting with a verb; omit if none.\n6. Use statements throughout; never write the user said, the assistant replied, I or you.\n7. Do not restate the transcript and avoid filler such as in summary, overall, hope this helps.\n8. Keep proper nouns, identifiers and version numbers exactly as written.\n9. Total length 300 to 700 words; prefer brevity over padding.',ovUserPrompt:'Below is the full conversation (%s messages). Output the overview document only, starting with the level-1 heading, with no preamble, explanation or closing line.\n\n',ovEditBtn:'Edit',ovPreview:'Preview',chatsUnit:' chats',projects:'Projects',newProject:'New',projNew:'New project',projRename:'Rename project',projName:'Project name',projDesc:'Description (optional)',projSaved:'Project saved',projNeedName:'Give the project a name',projEmpty:'No projects yet. Create one to group related chats and share a project memory.',projUntitled:'Untitled project',projNoChats:'No chats in this project yet',projChatCreated:'New chat created in this project',projDelete:'Delete project',projDelAsk:'Delete this project? Its chats are kept and become ungrouped.',projDeleted:'Project deleted',projMemBtn:'Project memory',projMemDesc:'Saying remember... inside this project saves to its shared memory',projMemAuto:'Auto capture',projMemEmpty:'No project memory yet',projMenuAsk:'Project actions',branchTag:'Branch',branchMade:'Branched from this message',ovMenu:'Export overview',nativeMode:'Native mode',nativeModeDesc:'Send only your messages and memories, without this app\'s extra system prompt',nativeOnTip:'Native mode on, applies from the next message',nativeOffTip:'Enhanced mode restored',nativeRoleTip:'Native mode is on, roles are ignored',roleTitle:'Role',roleNew:'New role',roleEdit:'Edit role',roleNone:'No role',roleNoneDesc:'Answer in the default style',roleEmpty:'No roles yet. Create one with the persona and rules you want, then use it in any chat.',roleNameLabel:'Name',roleNamePh:'e.g. Java interviewer',rolePromptLabel:'Prompt',rolePromptPh:'You are a big-tech interviewer. Ask one question at a time…',roleTip:'This text is added to the system prompt on every request, so longer prompts cost more.',roleNote:'A role applies to this chat only and can be changed any time.',roleSaved:'Role saved',roleOn:'Role on: ',roleOff:'Role off',roleNeedName:'Give the role a name',roleNeedPrompt:'Prompt cannot be empty',roleDelAsk:'Delete this role? Chats using it fall back to default.',thinkNote:'The API offers low, high and max only, defaulting to high. Higher effort costs more. Applies to the next message.',thought:'Thought',
+  loading:'Loading…',forceUpdate:'Reload latest version',forceAsk:'Clears the UI cache and reloads. dsh-go must be running or the page will fail. Chats and keys are kept.',optCamera:'Camera',optGallery:'Photos',optFile:'File',uploading:'Processing',uploadFail:'Upload failed',tooBig:'File is over 30MB',unsupported:'Unsupported format',waitUpload:'File is still processing',fileAsk:'Check this file',exportTitle:'Export this answer',exportTxt:'Plain text',exported:'Exported',exportShare:'Export',exportHint:'Markdown keeps formatting; plain text strips markers; PDF uses the system print dialog and pick Save as PDF.',pin:'Pin',usage:'Usage',uToday:'Today',uMonth:'Month',uTotal:'All time',uBal:'Balance',uExport:'Export CSV',usageNote:'The all-time total is kept on this device and never resets when chats are deleted. Amounts are estimated from returned usage; the official bill prevails.',uEmpty:'No usage recorded yet',uiScale:'UI scale',cont:'Continue',provider:'Provider',custom:'Custom',baseUrl:'Base URL',modelName:'Model',providerKey:'Provider key (blank = above)',storage:'Storage',storageText:'Text data',chatsUnit:' chats',storageImg:'Image cache',storageFiles:' images',clearImg:'Clear image cache',cleared:'Cleared',loadMore:'Load earlier messages',saveImg:'Save image',importTitle:'Imported chat',importZip:'That is a zip file. Unzip it and pick the json files inside.',importZipOld:'This browser cannot unzip. Please unzip and pick the JSON files.',importZipBad:'No chat_sessions JSON found in this zip',importZipAsk:'This zip has %s sessions, about %s MB unpacked. All of them will be imported and take the same amount of local space. Keep the screen on during import. Continue?',importZipBusy:'Importing %s / %s',importZipDone:'Imported %s, skipped or failed %s',pasteAdd:'Pasted %s image(s)',mmdFail:'Mermaid could not parse this diagram, showing the source',mmdRetry:'Render again',mmdDrawing:'Redrawing…',updLatest:'Already up to date',updFail:'Update check failed, check your network',updAsk:'New version %s found, current %s. Refresh now?',updRefreshing:'Updating…',importZipRest:', the rest skipped for lack of space',importDone:'Imported: ',importSkip:', skipped ',importHelp:'Supports this app backup JSON, or chat_sessions/*.json exported from DeepSeek (multi-select)',deleted:'Deleted',backup:'Export backup',restore:'Import backup',restoreAsk:'Importing replaces all chats and settings. Continue?',restored:'Restored',backupDone:'Backup exported',backupFail:'Invalid backup file',searchPh:'Search chats',noResult:'No matching chats',updating:'Clearing cache…',updatedTo:'Updated to ',unpin:'Unpin',lock:'Lock',unlock:'Unlock',delChat:'Delete chat',protectedHint:'Pinned or locked chats cannot be deleted',tagPin:'Pinned',tagLock:'Locked',ctx:'Context',sources:'Sources',memSaved:'Saved to memory: ',thinking:'Thinking…',thinkTitle:'Reasoning effort',thinkOff:'Off',thinkOffDesc:'Answer directly, fastest for chat and lookups',thinkLow:'Low',thinkLowDesc:'Light reasoning, cheapest',thinkHigh:'High',thinkHighDesc:'API default, enough for most questions',thinkMax:'Max',thinkMaxDesc:'Hard derivations, code, math. Slower but more complete',incogTitle:'Incognito',incogSub:'gone when closed',incogOn:'Incognito on. Nothing is kept after you leave.',incogExitAsk:'This chat will not be kept. Leave?',incogGone:'Incognito chat cleared',incogHint:'Not saved, not listed, and nothing new is written to memory. Your persona and saved memories are still used. Gone once you leave.',ovTook:'took ',ovCacheHit:'cached',ovSub:'%s characters; this generation is billed by tokens',ovStep1:'Reading the conversation',ovStep2:'Condensing the key points',ovStep3:'Typesetting',ovHintLoading:'Generating, please wait',ovHintReady:'Pick a format to save to your phone',ovEmpty:'Nothing generated, try again',ovFailed:'Generation failed, tap retry at the top right',ovNoMsgs:'This conversation is empty',ovMsgUnit:' messages',ovSysPrompt:'You are a senior technical meeting-minutes editor. Summarise only; never add facts, opinions or details absent from the conversation. Produce a finished English overview that can be filed as-is.\n\nFollow this structure exactly in Markdown:\n# Conversation overview: <topic, max 8 words>\n## 1. Background and goal\n## 2. Key conclusions\n## 3. Detailed points\n## 4. Numbers and definitions\n## 5. Next steps\n## 6. Notes\n\nRules:\n1. Each numbered section uses bullet or ordered lists. Omit a section entirely when it has no content; never write none or not applicable.\n2. Key conclusions: 3 to 6 one-sentence items, max 30 words each, state the conclusion only.\n3. Detailed points: 2 to 5 groups, each with a ### heading naming the topic, 2 to 5 bullets per group.\n4. Numbers and definitions: only figures, versions, parameters, commands and terms that actually appear; omit the section if none.\n5. Next steps: concrete actions starting with a verb; omit if none.\n6. Use statements throughout; never write the user said, the assistant replied, I or you.\n7. Do not restate the transcript and avoid filler such as in summary, overall, hope this helps.\n8. Keep proper nouns, identifiers and version numbers exactly as written.\n9. Total length 300 to 700 words; prefer brevity over padding.',ovUserPrompt:'Below is the full conversation (%s messages). Output the overview document only, starting with the level-1 heading, with no preamble, explanation or closing line.\n\n',ovEditBtn:'Edit',ovPreview:'Preview',chatsUnit:' chats',projects:'Projects',newProject:'New',projNew:'New project',projRename:'Rename project',projName:'Project name',projDesc:'Description (optional)',projSaved:'Project saved',projNeedName:'Give the project a name',projEmpty:'No projects yet. Create one to group related chats and share a project memory.',projUntitled:'Untitled project',projNoChats:'No chats in this project yet',projChatCreated:'New chat created in this project',projDelete:'Delete project',projDelAsk:'Delete this project? Its chats are kept and become ungrouped.',projDeleted:'Project deleted',projMemBtn:'Project memory',projMemDesc:'Saying remember... inside this project saves to its shared memory',projMemAuto:'Auto capture',projMemEmpty:'No project memory yet',projMenuAsk:'Project actions',branchTag:'Branch',branchMade:'Branched from this message',ovMenu:'Export overview',pdfModeLabel:'PDF handling',pdfModeAuto:'Auto',pdfModeUp:'Upload',pdfModeLocal:'Read locally',pdfModeHint:'Uploading keeps layout and images but is capped at 32768 input tokens; reading locally has no size limit but only sees the text layer.',enhanceMode:'Enhanced output',enhanceModeDesc:'Adds consistent Markdown, LaTeX and diagram formatting; off means the raw model style',enhanceOnTip:'Enhanced output on, applies to the next message',enhanceOffTip:'Off, back to the raw model style',nativeModeDesc:'Send your messages and settings (persona, memory, projects, roles), without this app\'s own system prompt',nativeOnTip:'Native mode on, applies from the next message',nativeOffTip:'Enhanced mode restored',nativeRoleTip:'Native mode is on, roles are ignored',roleTitle:'Role',roleNew:'New role',roleEdit:'Edit role',roleNone:'No role',roleNoneDesc:'Answer in the default style',roleEmpty:'No roles yet. Create one with the persona and rules you want, then use it in any chat.',roleNameLabel:'Name',roleNamePh:'e.g. Java interviewer',rolePromptLabel:'Prompt',rolePromptPh:'You are a big-tech interviewer. Ask one question at a time…',roleTip:'This text is added to the system prompt on every request, so longer prompts cost more.',roleNote:'A role applies to this chat only and can be changed any time.',roleSaved:'Role saved',roleOn:'Role on: ',roleOff:'Role off',roleNeedName:'Give the role a name',roleNeedPrompt:'Prompt cannot be empty',roleDelAsk:'Delete this role? Chats using it fall back to default.',thinkNote:'The API offers low, high and max only, defaulting to high. Higher effort costs more. Applies to the next message.',thought:'Thought',
   searchNow:'Search: ',openNow:'Open: ',findNow:'Find: ',readNow:'Read: ',toolNow:'Web tools…',
   stopped:'(stopped)',netErr:'Network error, please retry',reqFail:'Request failed (',keyBad:'Invalid or expired API key',noBalance:'Insufficient balance',
   tooOften:'Too many requests, try again later',genFail:'Generation failed',
@@ -1074,7 +1111,7 @@ en:{
   selectedN:'',saved:'Saved',cleared:'Cleared',pasted:'Pasted',clipEmpty:'Clipboard is empty',clipFail:'Cannot read clipboard, type it manually',
   copied:'Copied',copiedAll:'Copied',copiedMd:'Markdown copied',memDup:'Already saved',memOn:'Auto-detect on',memOff:'Auto-detect off',
   memDone:'Saved to memory: ',persSaved:'Persona saved',switched:'Switched to ',imgOnly:'Image',imgFlash:'Images use V4.1 Flash',
-  maxImg:'Attachment limit reached',imgFail:'Could not read this image',storageFull:'Storage full, oldest images were removed',searchBill:'Search runs on DeepSeek servers, billed by tokens',
+  pdfSplit:'Split into %s parts by page, reading each then answering',pdfTextDone:'Read %s pages, %s characters; will summarise in parts',docxTextDone:'Read %s characters from the document; will summarise in parts',pdfChunkReading:'Reading part %s of %s: %s',splitUploadFail:'%s parts failed to upload',splitUploadReason:'remove them with × and pick the file again',uploadFailedRetry:'An attachment failed to upload, remove it and retry',attachTooBig:'File too large to upload, split it and try again',attachTooBigSize:'File is %s MB, over the size limit; split it and try again',attachTooLong:'About %s thousand characters (%s tokens), over the 32k per-request limit; split it or export a smaller file',maxFiles:'Up to 50 attachments per message',batchNoFiles:'No attachments in this message',batchReading:'Reading %s of %s: %s',batchEmpty:'No content extracted from the attachments',batchMerging:'Merging summaries %s / %s',docProcessing:'Processing the document…',docReady:'Document ready, ask your question',batchFail:'Batch reading failed: ',maxImg:'Attachment limit reached',imgFail:'Could not read this image',storageFull:'Storage full, oldest images were removed',searchBill:'Search runs on DeepSeek servers, billed by tokens',
   openInBrowser:'Link copied, open it in Chrome',installTip:'Use the browser menu → Add to Home screen',newTitle:'New chat',imgAsk:'Look at this image',
   on:'On · ',onSet:'On · set',onUnset:'On · empty',off:'Off',count:'',sec:'s)',
   modelFlash:'Default: fast, cheap, supports images',modelPro:'Stronger reasoning, slower and pricier',
@@ -1125,7 +1162,7 @@ function calcCost(model,u){
 }
 function fmtTok(v){v=v||0;return v>=10000?(v/1000).toFixed(1)+'k':String(v)}
 function fmtMoney(v){if(!v)return '¥0';return '¥'+(v<0.01?v.toFixed(4):v.toFixed(3))}
-const DEF={roles:[],ledger:null,settings:{apiKey:'',theme:'auto',think:false,thinkLevel:'high',search:false,model:'deepseek-flash',memoryOn:true,personalOn:true,autoMem:true,native:false,lang:'zh',fsMsg:13.5,fsCode:12.5,uiScale:1,codeFont:'system',perf:true,name:'',onboarded:false},convs:[],current:null,memories:[],personal:'',projects:[]};
+const DEF={roles:[],ledger:null,settings:{apiKey:'',theme:'auto',think:false,thinkLevel:'high',search:false,model:'deepseek-flash',memoryOn:true,personalOn:true,autoMem:true,native:true,enhance:false,pdfMode:'local',lang:'zh',fsMsg:13.5,fsCode:12.5,uiScale:1,codeFont:'system',perf:true,name:'',onboarded:false},convs:[],current:null,memories:[],personal:'',projects:[]};
 let S=load();
 let streamAbort=null,streaming=false,pending=[],pendingFiles=[],selectMode=false,selected=new Set();
 function load(){
@@ -1741,7 +1778,7 @@ function openRoleEdit(role){
   $('#roleEditTitle').textContent=role?t('roleEdit'):t('roleNew');
   $('#roleNameIn').value=role?role.name:'';
   $('#rolePromptIn').value=role?role.prompt:'';
-  $('#roleCount').textContent=(role?String(role.prompt||'').length:0)+' / 2000';
+  $('#roleCount').textContent=(role?String(role.prompt||'').length:0)+' / 20000';
   $('#roleDel').style.display=role?'block':'none';
   $('#roleEditSheet').classList.add('show');$('#mask').classList.add('show');
   setTimeout(()=>{try{$('#roleNameIn').focus()}catch(e){}},80);
@@ -1753,10 +1790,10 @@ function saveRole(){
   if(!prompt){toast(t('roleNeedPrompt'));return}
   const now=Date.now();
   if(editingRole){
-    editingRole.name=name.slice(0,20);editingRole.prompt=prompt.slice(0,2000);editingRole.updatedAt=now;
+    editingRole.name=name.slice(0,20);editingRole.prompt=prompt.slice(0,20000);editingRole.updatedAt=now;
     const c=cur();if(c&&c.roleId===editingRole.id)c.roleName=editingRole.name;
   }else{
-    const r={id:'r_'+uid(),name:name.slice(0,20),prompt:prompt.slice(0,2000),createdAt:now,updatedAt:now};
+    const r={id:'r_'+uid(),name:name.slice(0,20),prompt:prompt.slice(0,20000),createdAt:now,updatedAt:now};
     S.roles=rolesList();S.roles.push(r);
     const c=cur();if(c){c.roleId=r.id;c.roleName=r.name}
   }
@@ -1768,12 +1805,12 @@ function delRole(role){
   for(const c of S.convs){if(c.roleId===role.id){delete c.roleId;delete c.roleName}}
   save(true);renderChips();renderTitle();renderRoleList();toast(t('deleted'));
 }
-$('#chipRole').onclick=()=>{if(S.settings.native){toast(t('nativeRoleTip'));return}openRoleSheet()};
+$('#chipRole').onclick=openRoleSheet;
 $('#roleNew').onclick=()=>openRoleEdit(null);
 $('#roleCancel').onclick=()=>{closeAll();openRoleSheet()};
 $('#roleSave').onclick=saveRole;
 $('#roleDel').onclick=()=>{if(editingRole)delRole(editingRole)};
-$('#rolePromptIn').addEventListener('input',()=>{$('#roleCount').textContent=$('#rolePromptIn').value.length+' / 2000'});
+$('#rolePromptIn').addEventListener('input',()=>{$('#roleCount').textContent=$('#rolePromptIn').value.length+' / 20000'});
 $('#roleNameIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('#rolePromptIn').focus()}});
 
 
@@ -2023,25 +2060,27 @@ function buildPaged(title,meta,html){
   box.appendChild(probe);document.body.appendChild(box);
   const MM=3.7795, contentH=Math.floor((297-16-18)*MM)-6;
   const pages=[];let cur=[];let used=0;
-  const kids=[...probe.children];
+  const items=[...probe.children].map(el=>({html:el.outerHTML,tag:el.tagName,h:el.getBoundingClientRect().height+parseFloat(getComputedStyle(el).marginTop||0)+parseFloat(getComputedStyle(el).marginBottom||0)+4}));
   const pushPage=()=>{if(cur.length){pages.push(cur);cur=[];used=0}};
-  const headH=(()=>{const t=document.createElement('div');t.innerHTML='<h1>'+esc(title)+'</h1><div class="meta">'+esc(meta)+'</div>';
-    t.style.cssText='width:100%';probe.appendChild(t);
-    const h=t.getBoundingClientRect().height+12;probe.removeChild(t);return h})();
-  for(const el of kids){
-    const h=el.getBoundingClientRect().height+parseFloat(getComputedStyle(el).marginTop||0)+parseFloat(getComputedStyle(el).marginBottom||0)+4;
-    if(used+h>contentH&&cur.length){pushPage()}
-    cur.push(el.outerHTML);used+=h;
-    if(used>contentH*0.98)pushPage();
+  for(const it of items){
+    if(used+it.h>contentH&&cur.length){
+      const last=cur[cur.length-1];
+      if(/^H[1-3]$/.test(last.tag)){cur.pop();used-=last.h;pages.push(cur);cur=[last];used=last.h;continue}
+      pushPage();
+    }
+    cur.push(it);used+=it.h;
   }
   pushPage();
   document.body.removeChild(box);
-  const parts=pages.map(pg=>'<div class="pdfpage">'+pg.join('')+'</div>');
-  if(!parts.length)parts.push('<div class="pdfpage"><h1>'+esc(title)+'</h1></div>');
-  parts[0]=parts[0].replace('<div class="pdfpage">','<div class="pdfpage"><h1>'+esc(title)+'</h1><div class="meta">'+esc(meta)+'</div>');
+  if(!pages.length)pages.push([]);
+  const n=pages.length;
+  const parts=pages.map((pg,i)=>{
+    const nums='<div class="pgnum">'+(i+1)+' / '+n+'</div>';
+    const head=(i===0)?('<h1>'+esc(title)+'</h1>'+(meta?('<div class="meta">'+esc(meta)+'</div>'):'')):'';
+    return '<div class="pdfpage">'+head+pg.map(x=>x.html).join('')+nums+'</div>';
+  });
   return parts.join('');
 }
-
 function ovBody(){
   return String(ovMd||'').replace(/^#\s+.*\n+/, '');
 }
@@ -2196,14 +2235,14 @@ function openProjManage(id){
 $('#pmMemAdd').onclick=()=>{
   const p=projById(projEditId);if(!p)return;
   const v=$('#pmMemIn').value.trim();if(!v)return;
-  p.memory=(p.memory||[]).concat([{id:uid(),text:v.slice(0,200),ts:Date.now()}]);
+  p.memory=(p.memory||[]).concat([{id:uid(),text:v.slice(0,20000),ts:Date.now()}]);
   $('#pmMemIn').value='';save(true);renderPmMem();
 };
 $('#pmSave').onclick=()=>{
   const p=projById(projEditId);if(!p)return;
   const name=$('#pmName').value.trim();
   if(!name){toast(t('projNeedName'));return}
-  p.name=name;p.desc=$('#pmDesc').value.trim().slice(0,300);p.rules=$('#pmRules').value.trim().slice(0,600);
+  p.name=name;p.desc=$('#pmDesc').value.trim().slice(0,2000);p.rules=$('#pmRules').value.trim().slice(0,20000);
   save(true);renderAll();closeSheets();toast(t('projSaved'));
 };
 let pconvId=null;
@@ -2241,7 +2280,7 @@ $('#btnNewProject').onclick=()=>{
 function addProjMemory(p,text){
   if(!p)return '';
   const v=(text||'').trim();if(!v)return '';
-  p.memory=(p.memory||[]).concat([{id:uid(),text:v.slice(0,200),ts:Date.now()}]);
+  p.memory=(p.memory||[]).concat([{id:uid(),text:v.slice(0,20000),ts:Date.now()}]);
   save(true);return v;
 }
 function branchFrom(m){
@@ -2511,10 +2550,10 @@ function exportPdf(){
   if(!exportMsg)return;
   const m=exportMsg;closeAll();
   const root=document.createElement('div');root.id='printRoot';
-  try{root.innerHTML='<h1>'+esc(exportName(m))+'</h1>'+md(m.content||'').html}
+  const docTitle=((cur()&&cur().title)||t('exportTitle')||'导出').trim();
+  const body=(m.content||'').replace(/^\s*#{1,3}\s+[^\n]*\n+/,'');
+  try{root.innerHTML=buildPaged(docTitle,'',md(body).html)}
   catch(e){root.innerHTML='<pre>'+esc(m.content||'')+'</pre>'}
-  root.querySelectorAll('pre').forEach(p=>{p.style.maxHeight='none';p.style.overflow='visible';p.style.whiteSpace='pre-wrap';p.style.wordBreak='break-word'});
-  root.querySelectorAll('.codehead').forEach(h=>{h.style.display='none'});
   document.body.appendChild(root);
   const cleanup=()=>{try{root.remove()}catch(e){}};
   if(nativeBridge()){
@@ -2542,8 +2581,18 @@ function renderMemList(){
     d.appendChild(t);d.appendChild(x);box.appendChild(d);
   });
 }
+function memoryText(list,maxChars){
+  const arr=Array.isArray(list)?list:[];
+  const out=[];let n=0;
+  for(let i=arr.length-1;i>=0;i--){
+    const line='- '+String(arr[i].text||'');
+    if(n+line.length>maxChars&&out.length)break;
+    out.unshift(line);n+=line.length+1;
+  }
+  return out.join('\n');
+}
 function addMemory(text){
-  const v=(text||'').trim().replace(/\s+/g,' ').slice(0,200);
+  const v=(text||'').trim().replace(/\s+/g,' ').slice(0,20000);
   if(!v)return;
   S.memories.push({id:uid(),text:v,ts:Date.now()});
   if(S.memories.length>60)S.memories=S.memories.slice(-60);
@@ -2587,7 +2636,7 @@ function simMemo(a,b){
 }
 function addMemory(text,silent){
   let v=String(text||'').replace(/\s+/g,' ').trim();
-  v=v.replace(/^[，,。.、：:\s]*/,'').replace(/[，,。.、\s]*$/,'').slice(0,200);
+  v=v.replace(/^[，,。.、：:\s]*/,'').replace(/[，,。.、\s]*$/,'').slice(0,20000);
   if(v.length<2)return null;
   if(S.memories.some(m=>simMemo(m.text,v)>0.8)){
     if(!silent)toast(t('memDup'));
@@ -2644,6 +2693,7 @@ async function summarizeMemory(text){
 function openPersonal(){
   $('#perOn').checked=!!S.settings.personalOn;
   $('#perText').value=S.personal||'';
+  if($('#perCount'))$('#perCount').textContent=(S.personal||'').length+' / 20000';
   $('#perSheet').classList.add('show');$('#mask').classList.add('show');
 }
 
@@ -2815,6 +2865,136 @@ function paintStreaming(b,m){
   paintStreamBody(body,m);
   if(mathNeeded)scheduleKatex();
 }
+
+function findUserBefore(c,am){
+  const i=(c.msgs||[]).indexOf(am);
+  for(let k=i-1;k>=0;k--){if(c.msgs[k].role==='user')return c.msgs[k]}
+  return null;
+}
+function openTooLong(c,am){
+  tooLongCtx={c,am};
+  const u=findUserBefore(c,am);
+  const has=!!(u&&u.files&&u.files.length);
+  const bb=$('#tooLongBatch');if(bb)bb.style.display=has?'':'none';
+  $('#tooLongSheet').classList.add('show');$('#mask').classList.add('show');
+}
+let tooLongCtx=null;
+async function apiOnce(body){
+  const r=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.settings.apiKey},body:JSON.stringify(body)});
+  if(!r.ok){let m='HTTP '+r.status;try{const j=await r.json();m=(j.error&&j.error.message)||m}catch(e){};throw new Error(m)}
+  return await r.json();
+}
+async function batchRead(cArg,amArg){
+  window.__batching=true;
+  const c=cArg||(tooLongCtx&&tooLongCtx.c),am=amArg||(tooLongCtx&&tooLongCtx.am);
+  if(!c||!am)return;
+  const user=findUserBefore(c,am);
+  const files=((user&&user.files)||[]).filter(f=>f&&f.id);
+  if(!files.length){
+    window.__batching=false;
+    $('#batchSheet').classList.remove('show');$('#mask').classList.remove('show');
+    return;
+  }
+  closeSheets();
+  $('#batchSheet').classList.add('show');$('#mask').classList.add('show');
+  const notes=[];
+  try{
+    for(let i=0;i<files.length;i++){
+      $('#batchStep').textContent=t('batchReading').replace('%s',(i+1)).replace('%s',files.length).replace('%s',files[i].name);
+      $('#batchBar').style.width=Math.round(i/files.length*100)+'%';
+      const j=await apiOnce({model:'deepseek-flash',stream:false,max_tokens:1600,
+        messages:[{role:'user',content:[{type:'file',file_id:files[i].id},
+          {type:'text',text:'请通读这份文档，输出不超过 800 字的结构化要点：主题、关键结论、重要数据与定义、可执行建议。只输出要点，不要寒暄。'}]}]});
+      const txt=((j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'').trim();
+      notes.push('《'+files[i].name+'》\n'+(txt||'（这一份没有提取到文字，可能是不支持的文件类型或扫描件）'));
+    }
+    if(!notes.length)notes.push('（没有从附件中提取到文字）');
+    user.files=[];
+    user.content=(user.content?user.content+'\n\n':'')+'【以下是从附件中提取的要点】\n\n'+notes.join('\n\n');
+    c.msgs=c.msgs.filter(m=>m!==am);
+    save(true);renderMsgs();
+    const am2={role:'assistant',content:'',reasoning:'',tools:[],ts:Date.now()};
+    c.msgs.push(am2);save(true);
+    const box=$('#msgs');const el=msgEl(am2);box.appendChild(el);scrollBottom(true);
+    closeSheets();
+    window.__batching=false;
+    await run(c,am2,el.querySelector('.bubble'));
+  }catch(e){
+    closeSheets();window.__batching=false;
+    toast(t('batchFail')+(e.message||e),4500);
+  }
+}
+
+async function textBatch(c,am,items){
+  window.__batching=true;
+  closeSheets();$('#batchSheet').classList.add('show');$('#mask').classList.add('show');
+  const jobs=[];
+  for(const it of items){
+    (it.textChunks||[]).forEach((ch,i)=>jobs.push({name:it.name,idx:i+1,chunk:ch}));
+  }
+  const notes=[];
+  const chunkPrompt=(j)=>'你是严谨的文档整理助手。下面是《'+j.name+'》的第'+j.idx+'段原文。请忠实提取这一段的内容：小节标题、关键结论、数据与定义、步骤、命令与代码。代码必须用三反引号原样保留，不要改写、不要省略、不要概括成一句话。不要寒暄，不要评价，限 900 字。\n\n'+j.chunk;
+  const mergePrompt=(group)=>'下面是一份文档若干段落的要点。请合并成一份结构化摘要：保留所有小节标题、关键结论、数字、命令与代码块（代码原样保留）。合并重复内容，不要丢信息，不要新增内容，限 1200 字。\n\n'+group.join('\n\n---\n\n');
+  try{
+    for(let k=0;k<jobs.length;k++){
+      const j=jobs[k];
+      $('#batchStep').textContent=t('docProcessing');
+      $('#batchBar').style.width=Math.round(k/jobs.length*70)+'%';
+      let txt='';
+      try{
+        const r=await apiOnce({model:'deepseek-flash',stream:false,max_tokens:1600,
+          messages:[{role:'user',content:chunkPrompt(j)}]});
+        txt=((r.choices&&r.choices[0]&&r.choices[0].message&&r.choices[0].message.content)||'').trim();
+      }catch(e){txt='';}
+      if(!txt)txt='原文摘录：'+String(j.chunk||'').slice(0,1500);
+      notes.push('《'+j.name+'》第'+j.idx+'段\n'+txt);
+    }
+    if(!notes.length){
+      notes.push('原文摘录：'+jobs.map(x=>String(x.chunk||'').slice(0,600)).join('\n').slice(0,4000));
+    }
+    let finalNotes=notes;
+    if(notes.length>6){
+      const groups=[];
+      for(let i=0;i<notes.length;i+=5)groups.push(notes.slice(i,i+5));
+      const merged=[];
+      for(let g=0;g<groups.length;g++){
+        $('#batchStep').textContent=t('docProcessing');
+        $('#batchBar').style.width=Math.round(70+(g+1)/groups.length*25)+'%';
+        try{
+          const r=await apiOnce({model:'deepseek-flash',stream:false,max_tokens:2000,
+            messages:[{role:'user',content:mergePrompt(groups[g])}]});
+          const txt=((r.choices&&r.choices[0]&&r.choices[0].message&&r.choices[0].message.content)||'').trim();
+          if(txt)merged.push(txt);
+        }catch(e){merged.push(groups[g].join('\n\n'))}
+      }
+      if(merged.length)finalNotes=merged;
+    }
+    const user=findUserBefore(c,am);
+    if(user)user.content=(user.content?user.content+'\n\n':'')+'【以下是附件的内容摘要，包含小节、结论、数据与代码】\n\n'+finalNotes.join('\n\n---\n\n')+'\n\n请基于上面的资料详细回答，保留关键代码块、数字与步骤，不要只给一句概括。';
+    c.msgs=c.msgs.filter(m=>m!==am);save(true);renderMsgs();
+    const am2={role:'assistant',content:'',reasoning:'',tools:[],ts:Date.now()};
+    c.msgs.push(am2);save(true);
+    const box=$('#msgs');const el=msgEl(am2);box.appendChild(el);scrollBottom(true);
+    closeSheets();window.__batching=false;
+    await run(c,am2,el.querySelector('.bubble'));
+  }catch(e){
+    closeSheets();window.__batching=false;
+    toast(t('batchFail')+(e.message||e),4500);
+  }
+}
+async function dropFilesAndRetry(){
+  const ctx=tooLongCtx;if(!ctx)return;
+  const c=ctx.c,am=ctx.am,user=findUserBefore(c,am);
+  if(user)user.files=[];
+  c.msgs=c.msgs.filter(m=>m!==am);
+  save(true);renderMsgs();
+  const am2={role:'assistant',content:'',reasoning:'',tools:[],ts:Date.now()};
+  c.msgs.push(am2);save(true);
+  const box=$('#msgs');const el=msgEl(am2);box.appendChild(el);scrollBottom(true);
+  closeSheets();
+  await run(c,am2,el.querySelector('.bubble'));
+}
+
 function paintAssistant(b,m,streamingNow){
   if(streamingNow){paintStreaming(b,m);return}
   b.classList.remove('streaming');
@@ -2951,18 +3131,63 @@ function setBusy(on){
   streaming=on;document.body.classList.toggle('busy',on);const b=$('#btnSend');b.classList.toggle('stop',on);
   b.innerHTML=on?'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
 }
+
+let costResolve=null;
+function askCost(title,rows){
+  return new Promise(res=>{
+    costResolve=res;
+    $('#costWarnBody').innerHTML='<div style="font-weight:600;margin-bottom:6px">'+esc(title)+'</div>'+rows.map(r=>'<div style="display:flex;justify-content:space-between;gap:12px;color:var(--muted)"><span>'+esc(r[0])+'</span><b style="color:var(--fg)">'+esc(String(r[1]))+'</b></div>').join('');
+    closeSheets();$('#costWarnSheet').classList.add('show');$('#mask').classList.add('show');
+  });
+}
+$('#costGo').onclick=()=>{const r=costResolve;costResolve=null;closeSheets();r&&r(true)};
+$('#costCancel').onclick=()=>{const r=costResolve;costResolve=null;closeSheets();r&&r(false)};
+function estimateAttach(){
+  let tokens=0,bytes=0,files=0,imgs=0;
+  for(const u of pending){imgs++;tokens+=1024;bytes+=u.length*0.75}
+  for(const f of pendingFiles){files++;bytes+=f.size||0;tokens+=Math.round((f.size||0)/1024/1024*10000)+200}
+  for(const m of (cur()&&cur().msgs)||[]){tokens+=Math.round(((m.content||'').length)/1.5)}
+  return {tokens:tokens,bytes:bytes,files:files,imgs:imgs};
+}
+
 async function send(){
   if(streaming)return;
   if(pendingFiles.some(f=>f.uploading)){toast(t('waitUpload'));return}
+  if(pendingFiles.some(f=>f.failed)){toast(t('uploadFailedRetry'));return}
   const ta=$('#input');const text=ta.value.trim();
   if(!text&&!pending.length&&!pendingFiles.length)return;
+  const est=estimateAttach();
+  if((est.files+est.imgs)>0&&(est.tokens>80000||est.imgs>50)){
+    const cost=calcCost(S.settings.model||'deepseek-flash',{prompt_tokens:est.tokens,completion_tokens:2000});
+    const ok=await askCost('附件较大，可能产生较高费用',[
+      ['附件',est.files+' 个文件 · '+est.imgs+' 张图片'],
+      ['总体积',(est.bytes/1048576).toFixed(1)+' MB'],
+      ['预计输入',fmtTok(est.tokens)+' tokens'],
+      ['预计费用',fmtMoney(cost)+'（按当前模型估算）']
+    ]);
+    if(!ok)return;
+  }
   if(!S.settings.apiKey){toast(t('needKey'));openSettings();return}
   let c=cur();if(!c)c=newConv();
   ta.value='';ta.style.height='auto';
   const imgRefs=[];
   for(const u of pending){imgRefs.push(await storeImage(u))}
+  let imgUpload=[];
+  if(imgRefs.length>10){
+    for(const ref of imgRefs){
+      try{
+        const d=await imageData(ref);
+        if(!d)continue;
+        const blob=await (await fetch(d)).blob();
+        const id=await uploadOne('image.png',blob,'user_data');
+        imgUpload.push({ref:ref,id:id});
+      }catch(e){}
+    }
+  }
   if((pending.length||pendingFiles.length)&&S.settings.model!=='deepseek-flash'){S.settings.model='deepseek-flash';renderChips();toast(t('imgFlash'))}
-  const user={role:'user',content:text,images:imgRefs.slice(),files:pendingFiles.filter(f=>f.id).map(f=>({id:f.id,name:f.name})),ts:Date.now()};
+  const textItems=pendingFiles.filter(f=>f.textChunks&&f.textChunks.length);
+  const chunked=pendingFiles.filter(f=>f.chunk&&f.id).length>1;
+  const user={role:'user',content:text,images:imgRefs.slice(),imgUpload:imgUpload,files:pendingFiles.filter(f=>f.id).map(f=>({id:f.id,name:f.name,chunk:!!f.chunk})),ts:Date.now()};
   const pc=parseMemCommand(text);
   if(!INC&&S.settings.autoMem&&pc&&pc.hasContent){const _pr=projOf(c);const sv=_pr?addProjMemory(_pr,pc.content):addMemory(pc.content);if(sv){user.memSaved=sv;if(_pr)user.memProj=_pr.id}}
   pending=[];pendingFiles=[];renderPending();
@@ -2976,6 +3201,8 @@ async function send(){
   const am={role:'assistant',content:'',reasoning:'',tools:[],ts:Date.now()};
   c.msgs.push(am);
   const el=msgEl(am);box.appendChild(el);
+  if(textItems.length){await textBatch(c,am,textItems);return}
+  if(chunked){await batchRead(c,am);return}
   await run(c,am,el.querySelector('.bubble'));
 }
 async function continueGen(m){
@@ -3041,26 +3268,32 @@ function roleBlock(c){
   const r=roleById(c.roleId);
   const prompt=r?String(r.prompt||'').trim():'';
   if(!prompt)return '';
-  return '\n\n【本对话的角色设定】\n以下是用户为本对话指定的角色，请以该身份与方式回答：\n'+prompt.slice(0,2000)+'\n\n角色只改变身份与回答风格，不改变格式规则、联网与思考能力。';
+  return '\n\n【本对话的角色设定】\n以下是用户为本对话指定的角色，请以该身份与方式回答：\n'+prompt.slice(0,20000)+'\n\n角色只改变身份与回答风格，不改变格式规则、联网与思考能力。';
 }
 function webRules(en){
   if(en)return '\n\nWeb access rules: you have server-side tools. Whenever the user gives a URL, call deepseek_read_url on it (several at once is fine) instead of guessing. For anything time-sensitive — news, prices, versions, releases, recent events — call deepseek_web_search first, then answer. Strip tracking parameters such as ocid, utm_*, cvid before reading a link. If a page cannot be read (empty body, blocked crawler, JavaScript-rendered site), do not stop there: run deepseek_web_search with the page title or domain, answer from the public reports you find, and say the original page could not be read. Cite source links for key facts. Only say you cannot access something after the tools actually failed, and then suggest a workaround such as pasting the article text.';
   return '\n\n联网规则：你具备服务端联网工具。用户给出链接时，必须调用 deepseek_read_url 阅读原文（一次给多条也可以），不要凭记忆猜内容。凡是时效性强的问题——新闻、价格、版本号、发布会、近期事件——先调用 deepseek_web_search 检索，再作答。链接里带 ocid、utm_*、cvid 这类跟踪参数时，先去掉再读。读不到正文（返回空壳、站点禁止抓取、页面由 JavaScript 渲染）时不要就此停住：改用 deepseek_web_search 按标题或域名检索，用检索到的公开报道回答，并说明「原文未能读取，以下依据公开报道」。关键结论附上来源链接。只有在工具确实失败后才说无法获取，并给出替代方案，例如请用户粘贴正文。';
 }
+const ENH_ZH='你是 DeepSeek，由深度求索创造的 AI 助手。回答准确、简洁。现在是'+nowText()+'。\n\n排版与渲染规范（必须严格遵守，保证输出稳定可渲染）：\n1. 只用标准 Markdown：标题用 #、##、###，列表用 - 或 1.，表格用 | 列 |，代码用 ```语言 围栏，引用用 >。禁止输出 HTML 标签或自定义标签。\n2. 所有数学公式用 LaTeX：行内用 $...$，独立公式用 $$...$$ 且单独占一行。禁止用 Unicode 上下标、√、∫、Σ 拼公式。化学式用 \\ce{...}，单位用 \\pu{...}。\n3. 流程图、时序图、架构图用 ```mermaid 围栏，节点文字简短，不在图里使用 HTML。\n4. 代码块必须标注语言，代码内不写行号；不要在代码块外重复同一段代码。\n5. 稳定排版：段落之间空一行；列表嵌套不超过两层；表格不超过 6 列；单个列表项不超过 3 行。\n6. 不使用 emoji；一段内加粗不超过两处，避免整段加粗。\n7. 长回答先给结论，再分点展开；结尾不要写“总之”“综上”“希望对你有所帮助”。\n8. 内容不需要公式、表格或图表时不要强行添加。';
+const ENH_EN='You are DeepSeek, an AI assistant created by DeepSeek. Be accurate and concise. The current time is '+nowText()+'.\n\nFormatting rules (follow strictly so the output renders reliably):\n1. Use standard Markdown only: # / ## / ### for headings, - or 1. for lists, | for tables, ```lang fences for code, > for quotes. Never output HTML or custom tags.\n2. All math in LaTeX: inline $...$, display $$...$$ on its own line. Never build formulas from Unicode superscripts, √, ∫, Σ. Chemical equations use \\ce{...}, units \\pu{...}.\n3. Diagrams use ```mermaid fences with short node labels and no HTML inside.\n4. Code fences must declare a language; no line numbers; do not repeat the same code outside the fence.\n5. Stable layout: blank line between paragraphs; no more than two list levels; tables at most 6 columns; a bullet no longer than 3 lines.\n6. No emoji; at most two bold spans per paragraph.\n7. Long answers state the conclusion first, then details; avoid filler like in summary or hope this helps.\n8. Do not force formulas, tables or diagrams when the content does not need them.';
 async function buildMessages(c){
   const en=S.settings.lang==='en';
-  const NATIVE=!!S.settings.native;
-  let sys=NATIVE?'':(en
-    ? 'You are DeepSeek, an AI assistant created by DeepSeek. Be accurate and concise, format with Markdown, label code blocks. The current time is '+nowText()+'. Use it when the user asks about date, weekday or time.\n\nFormatting rule: whenever a math or physics formula appears, write it in LaTeX. Inline math uses $...$, a standalone formula uses $$...$$ on its own line. Do not build formulas from Unicode superscripts, subscripts, √, ∫ or Σ characters. Chemical equations use \\ce{...}, units use \\pu{...}.'+webRules(en)
-    : '你是 DeepSeek，由深度求索（DeepSeek）创造的 AI 助手。回答准确、简洁，用 Markdown 排版，代码块标注语言。现在是'+nowText()+'。用户问日期、星期、时间时以此为准。\n\n排版规则：凡是数学、物理公式，一律用 LaTeX 书写。行内公式用 $...$，独立成行的公式用 $$...$$ 单独占一行。不要用 Unicode 上下标、√、∫、Σ 等符号拼公式。化学方程式用 \\ce{...}，单位用 \\pu{...}。'+webRules(en));
-  const rblock=NATIVE?'':roleBlock(c);
+  const ENH=!!S.settings.enhance;
+  let sys='';
+  if(ENH){
+    sys = en?ENH_EN:ENH_ZH;
+    if(S.settings.search)sys+=webRules(en);
+  }else if(S.settings.search){
+    sys=webRules(en);
+  }
+  const rblock=roleBlock(c);
   if(rblock)sys+=rblock;
   if(S.settings.personalOn&&S.personal.trim()){
-    sys+=en?('\n\n[User persona — takes precedence over the default style]\n'+S.personal.trim().slice(0,4000))
-           :('\n\n【用户的个性化要求，优先于默认风格】\n'+S.personal.trim().slice(0,4000));
+    sys+=en?('\n\n[User persona — takes precedence over the default style]\n'+S.personal.trim().slice(0,20000))
+           :('\n\n【用户的个性化要求，优先于默认风格】\n'+S.personal.trim().slice(0,20000));
   }
   if(S.settings.memoryOn&&S.memories.length){
-    const ms=S.memories.slice(-30).map(x=>'- '+x.text).join('\n');
+    const ms=memoryText(S.memories,20000);
     sys+=en?('\n\n[Long-term memory about the user]\n'+ms+'\nUse it naturally; do not recite it line by line.')
            :('\n\n【关于用户的长期记忆】\n'+ms+'\n回答时自然地利用这些记忆，不要逐条复述。');
   }
@@ -3071,13 +3304,13 @@ async function buildMessages(c){
       let pb='\n\n[Project: '+pn+']';
       if(_p.desc)pb+='\nBackground: '+_p.desc;
       if(_p.rules)pb+='\nRules: '+_p.rules;
-      if((_p.memory||[]).length)pb+='\n\n[Shared project memory]\n'+_p.memory.slice(-30).map(x=>'- '+x.text).join('\n')+'\nUse it naturally; do not recite it.';
+      if((_p.memory||[]).length)pb+='\n\n[Shared project memory]\n'+memoryText(_p.memory,20000)+'\nUse it naturally; do not recite it.';
       sys+=pb;
     }else{
       let pb='\n\n【项目：'+pn+'】';
       if(_p.desc)pb+='\n背景：'+_p.desc;
       if(_p.rules)pb+='\n规范：'+_p.rules;
-      if((_p.memory||[]).length)pb+='\n\n【项目共享记忆】\n'+_p.memory.slice(-30).map(x=>'- '+x.text).join('\n')+'\n回答时自然地利用这些记忆，不要逐条复述。';
+      if((_p.memory||[]).length)pb+='\n\n【项目共享记忆】\n'+memoryText(_p.memory,20000)+'\n回答时自然地利用这些记忆，不要逐条复述。';
       sys+=pb;
     }
   }
@@ -3089,7 +3322,13 @@ async function buildMessages(c){
       if((m.images&&m.images.length)||(m.files&&m.files.length)){
         const blocks=[];
         for(const f of (m.files||[]))blocks.push({type:'file',file_id:f.id});
-        for(const ref of (m.images||[])){const d=await imageData(ref);if(d)blocks.push({type:'image_url',image_url:{url:d,detail:'auto'}})}
+        const up=(m.imgUpload||[]);
+        for(const u of up)blocks.push({type:'file',file_id:u.id});
+        const upRefs=new Set(up.map(x=>x.ref));
+        for(const ref of (m.images||[])){
+          if(upRefs.has(ref))continue;
+          const d=await imageData(ref);if(d)blocks.push({type:'image_url',image_url:{url:d,detail:'auto'}});
+        }
         blocks.push({type:'text',text:m.content||((m.files&&m.files.length)?t('fileAsk'):t('imgAsk'))});
         out.push({role:'user',content:blocks});
       }else out.push({role:'user',content:m.content});
@@ -3102,7 +3341,7 @@ async function buildMessages(c){
   const clean=sanitizeMsgs(out);
   let last=-1;
   for(let k=clean.length-1;k>=0;k--){if(clean[k].role==='user'){last=k;break}}
-  if(last>=0&&!NATIVE)clean.splice(last,0,latestReminder());
+  if(last>=0&&ENH)clean.splice(last,0,latestReminder());
   return clean;
 }
 function sanitizeMsgs(list){
@@ -3147,6 +3386,11 @@ function toolLabel(call){
 }
 function shortUrl(u){try{const x=new URL(u);return x.hostname+(x.pathname.length>1?x.pathname.slice(0,24):'')}catch(e){return String(u).slice(0,40)}}
 async function run(c,am,bubble){
+  try{
+    const lu=[...(c.msgs||[])].reverse().find(m=>m.role==='user');
+    const chunks=((lu&&lu.files)||[]).filter(f=>f&&f.chunk);
+    if(chunks.length>1&&!window.__batching){await batchRead(c,am);return}
+  }catch(e){}
   setBusy(true);streamAbort=new AbortController();
   let idle=null;
   const bump=()=>{clearTimeout(idle);idle=setTimeout(()=>{try{streamAbort&&streamAbort.abort()}catch(e){}},15000)};
@@ -3233,7 +3477,10 @@ async function run(c,am,bubble){
     try{if(!eof&&reader.cancel)reader.cancel()}catch(e){}
   }catch(e){
     if(e&&e.name==='AbortError'){if(!am.content&&!am.reasoning)am.content=t('stopped')}
-    else{am.error=(e&&e.message)?e.message:t('netErr')}
+    else{
+      am.error=(e&&e.message)?e.message:t('netErr');
+      if(/too long|exceeds max|maximum context|context length/i.test(am.error)){am.tooLong=true;setTimeout(()=>openTooLong(c,am),200)}
+    }
   }finally{
     clearTimeout(idle);
     setBusy(false);streamAbort=null;
@@ -3366,6 +3613,10 @@ function renderUsage(){
     box.appendChild(row);box.appendChild(det);
   }
 }
+$('#tooLongClose').onclick=()=>closeSheets();
+$('#tooLongBatch').onclick=()=>batchRead();
+$('#tooLongDrop').onclick=()=>dropFilesAndRetry();
+$('#batchCancel').onclick=()=>closeSheets();
 $('#btnUsage').onclick=()=>{closeSheets();renderUsage();loadBalance(false);$('#usageSheet').classList.add('show');$('#mask').classList.add('show')};
 $('#uExport').onclick=()=>{
   const days=usageDays();
@@ -3534,7 +3785,7 @@ function renderInstallGuide(){
 }
 function openSettings(){
   $('#inKey').value=S.settings.apiKey;
-  updateStorage();$('#inName').value=S.settings.name||'';renderInstallGuide();$('#nativeOn').checked=!!S.settings.native;$('#sheet').classList.add('show');$('#mask').classList.add('show')}
+  updateStorage();$('#inName').value=S.settings.name||'';renderInstallGuide();$('#enhanceOn').checked=!!S.settings.enhance;$('#sheet').classList.add('show');$('#mask').classList.add('show')}
 function openModels(){
   const box=$('#modelList');box.innerHTML='';
   for(const m of MODELS){
@@ -3806,7 +4057,7 @@ $('#restoreFile').onchange=async e=>{
   save(true);renderAll();closeAll();
   toast(t('importDone')+added+t('importSkip')+(skipped+failed),3500);
 };
-$('#nativeOn').onchange=e=>{S.settings.native=e.target.checked;save(true);renderChips();toast(e.target.checked?t('nativeOnTip'):t('nativeOffTip'))};
+$('#enhanceOn').onchange=e=>{S.settings.enhance=e.target.checked;save(true);toast(e.target.checked?t('enhanceOnTip'):t('enhanceOffTip'))};
 $('#btnCopyUrl').onclick=()=>{copyText(location.href);toast(t('openInBrowser'))};
 $('#chipModel').onclick=openModels;
 $('#modMemory').onclick=()=>{closeSheets();openMemory()};
@@ -3816,7 +4067,8 @@ $('#autoMem').onchange=e=>{S.settings.autoMem=e.target.checked;save(true);toast(
 $('#memAdd').onclick=()=>{addMemory($('#memInput').value);$('#memInput').value=''};
 $('#memInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('#memAdd').click()}});
 $('#perOn').onchange=e=>{S.settings.personalOn=e.target.checked;save(true);renderModules()};
-$('#perSave').onclick=()=>{S.personal=$('#perText').value.trim().slice(0,4000);save(true);renderModules();closeSheets();toast(t('persSaved'))};
+$('#perText').addEventListener('input',()=>{const el=$('#perCount');if(el)el.textContent=$('#perText').value.length+' / 20000'});
+$('#perSave').onclick=()=>{S.personal=$('#perText').value.trim().slice(0,20000);save(true);renderModules();closeSheets();toast(t('persSaved'))};
 $('#btnAttach').onclick=()=>{closeAll();$('#attachSheet').classList.add('show');$('#mask').classList.add('show')};
 $('#optCamera').onclick=()=>{closeAll();$('#camInput').click()};
 $('#optGallery').onclick=()=>{closeAll();$('#galInput').click()};
@@ -3859,7 +4111,8 @@ document.addEventListener('drop',e=>{
 $('#galInput').onchange=e=>addImages(e.target.files);
 $('#fileInput').onchange=e=>addFiles(e.target.files);
 
-const MAX_IMG=30;
+const MAX_IMG=600;
+const MAX_FILES=50;
 async function addImages(list){
   const fs=[...(list||[])];[$('#camInput'),$('#galInput')].forEach(x=>x.value='');
   for(const f of fs){
@@ -3876,33 +4129,201 @@ async function addFiles(list){
   const fs=[...(list||[])];$('#fileInput').value='';
   for(const f of fs){
     if(/^image\//.test(f.type)){await addImages([f]);continue}
-    if(pendingFiles.length>=3){toast(t('maxImg'));break}
+    if(pendingFiles.length>=MAX_FILES){toast(t('maxFiles'));break}
     uploadAttachment(f);
   }
 }
-async function uploadAttachment(file){
-  const TEXT=/\.(txt|md|csv|json|log|java|py|js|ts|html|css|xml|yml|yaml|sql|sh|go|rs|c|cpp|h|ipynb|xlsx|xls|epub)$/i;
-  const DOC=/\.(pdf|doc|docx|ppt|pptx)$/i;
-  if(file.size>30*1024*1024){toast(t('tooBig'));return}
-  let purpose='';
-  if(TEXT.test(file.name))purpose='user_data';
-  else if(DOC.test(file.name))purpose='text_recognition';
-  else{toast(t('unsupported'));return}
-  const item={name:file.name,size:file.size,uploading:true};
-  pendingFiles.push(item);renderPending();
+function nativeUpload(name,mime,blob,PURPOSE){
+  return new Promise((resolve,reject)=>{
+    let done=false;
+    const finish=(err,id)=>{if(done)return;done=true;clearTimeout(timer);try{delete window.__picoUpload}catch(e){};err?reject(err):resolve(id)};
+    const timer=setTimeout(()=>finish(new Error('上传超时')),120000);
+    const fr=new FileReader();
+    fr.onload=()=>{
+      const b64=String(fr.result||'').split(',')[1]||'';
+      if(!b64)return finish(new Error('读取失败'));
+      window.__picoUpload=(r)=>{
+        try{
+          if(r&&r.ok&&r.id)finish(null,r.id);
+          else finish(new Error((r&&r.error)||'上传失败'));
+        }catch(e){finish(new Error('上传失败'))}
+      };
+      try{AndroidSaver.uploadFile(name,mime||blob.type||'application/octet-stream',b64,S.settings.apiKey,PURPOSE||'user_data')}
+      catch(e){finish(new Error('原生上传不可用'))}
+    };
+    fr.onerror=()=>finish(new Error('读取失败'));
+    fr.readAsDataURL(blob);
+  });
+}
+function safeUploadName(name){
+  const m=/\.[A-Za-z0-9]+$/.exec(name||'');
+  return 'file'+(m?m[0].toLowerCase():'.bin');
+}
+async function uploadOne(blobname,blob,purpose){
+  const p=purpose||'user_data';
+  const safe=safeUploadName(blobname);
+  const errs=[];
+  if(nativeBridge()&&typeof AndroidSaver.uploadFile==='function'){
+    try{return await nativeUpload(safe,blob.type,blob,p)}catch(e){errs.push('原生：'+((e&&e.message)||e))}
+  }
   try{
     const fd=new FormData();
-    fd.append('purpose',purpose);
-    fd.append('file',file,file.name);
+    fd.append('purpose',p);
+    fd.append('file',blob,safe);
     const r=await fetch('https://api.deepseek.com/files',{method:'POST',headers:{Authorization:'Bearer '+S.settings.apiKey},body:fd});
-    if(!r.ok)throw new Error('HTTP '+r.status);
+    if(!r.ok){
+      let t='';try{t=(await r.text()).slice(0,120)}catch(e){}
+      throw new Error('HTTP '+r.status+(t?(' '+t):''));
+    }
     const j=await r.json();
-    item.id=j.id;item.uploading=false;
+    if(!j||!j.id)throw new Error('返回里没有 id');
+    return j.id;
   }catch(e){
-    item.uploading=false;item.failed=true;
-    toast(t('uploadFail')+' · '+(e&&e.message?e.message:''));
+    errs.push('网页：'+((e&&e.message)||e));
   }
-  renderPending();
+  throw new Error(errs.join('；').slice(0,200));
+}
+const PDFJS_BASE='https://suxiangyu.top/app/vendor/pdfjs/';
+let pdfjsPromise=null;
+async function ensurePdfjs(){
+  if(pdfjsPromise)return pdfjsPromise;
+  pdfjsPromise=(async()=>{
+    if(!window.pdfjsLib){
+      await new Promise((res,rej)=>{
+        const sc=document.createElement('script');
+        sc.src=PDFJS_BASE+'pdf.min.js';
+        sc.onload=res;sc.onerror=()=>rej(new Error('pdfjs load failed'));
+        document.head.appendChild(sc);
+      });
+    }
+    const lib=window.pdfjsLib;
+    if(!lib)throw new Error('pdfjs missing');
+    try{
+      const wb=await fetch(PDFJS_BASE+'pdf.worker.min.js',{cache:'force-cache'});
+      if(wb.ok){
+        const code=await wb.text();
+        const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+        lib.GlobalWorkerOptions.workerPort=new Worker(url);
+      }
+    }catch(e){}
+    return lib;
+  })().catch(e=>{pdfjsPromise=null;throw e});
+  return pdfjsPromise;
+}
+
+async function unzipEntry(buf,name){
+  const dv=new DataView(buf);
+  const u8=new Uint8Array(buf);
+  let eocd=-1;
+  for(let i=u8.length-22;i>=0&&i>u8.length-70000;i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
+  if(eocd<0)throw new Error('zip eocd');
+  const count=dv.getUint16(eocd+10,true);
+  let off=dv.getUint32(eocd+16,true);
+  for(let n=0;n<count;n++){
+    const sig=dv.getUint32(off,true);
+    if(sig!==0x02014b50)break;
+    const method=dv.getUint16(off+10,true);
+    const csize=dv.getUint32(off+20,true);
+    const usize=dv.getUint32(off+24,true);
+    const nlen=dv.getUint16(off+28,true),elen=dv.getUint16(off+30,true),clen=dv.getUint16(off+32,true);
+    const lho=dv.getUint32(off+42,true);
+    const fname=new TextDecoder().decode(u8.subarray(off+46,off+46+nlen));
+    if(fname===name){
+      const lname=dv.getUint16(lho+26,true),lextra=dv.getUint16(lho+28,true);
+      const start=lho+30+lname+lextra;
+      const data=u8.subarray(start,start+csize);
+      if(method===0)return data;
+      if(typeof DecompressionStream==='undefined')throw new Error('no inflate');
+      const ds=new DecompressionStream('deflate-raw');
+      const blob=new Blob([data]);
+      const out=await new Response(blob.stream().pipeThrough(ds)).arrayBuffer();
+      return new Uint8Array(out);
+    }
+    off+=46+nlen+elen+clen;
+  }
+  throw new Error('entry not found');
+}
+async function extractDocxText(file){
+  const buf=await file.arrayBuffer();
+  const xmlU8=await unzipEntry(buf,'word/document.xml');
+  let xml=new TextDecoder('utf-8').decode(xmlU8);
+  xml=xml.replace(/<w:p[ >]/g,'\n<w:p ').replace(/<w:tab\/>/g,'\t').replace(/<w:br\/>/g,'\n');
+  const txt=xml.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+  return txt.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+}
+async function extractDocxChunks(file){
+  const all=await extractDocxText(file);
+  const chunks=[];const size=6000;
+  for(let i=0;i<all.length;i+=size)chunks.push(all.slice(i,i+size));
+  return {chunks:chunks,chars:all.length,pages:1};
+}
+
+async function extractPdfChunks(file){
+  const lib=await ensurePdfjs();
+  const buf=await file.arrayBuffer();
+  const doc=await lib.getDocument({data:buf}).promise;
+  const pages=doc.numPages;
+  let all='';
+  for(let i=1;i<=pages;i++){
+    const pg=await doc.getPage(i);
+    const tc=await pg.getTextContent();
+    const txt=(tc.items||[]).map(x=>x.str||'').join(' ').replace(/\s+/g,' ');
+    all+='\n[第'+i+'页] '+txt;
+  }
+  const chunks=[];const size=6000;
+  for(let i=0;i<all.length;i+=size)chunks.push(all.slice(i,i+size));
+  return {pages:pages,chunks:chunks,chars:all.length};
+}
+const TEXT_EXT=/\.(md|markdown|txt|text|log|csv|tsv|json|ya?ml|html?|xml|ini|conf|java|kt|py|js|ts|tsx|jsx|c|h|cpp|hpp|cs|go|rs|rb|php|sh|sql)$/i;
+const ATTACH_MAX_CHARS=42000;
+const ATTACH_MAX_DOC=100*1024*1024;
+const ATTACH_MAX_TEXT=32*1024*1024;
+const ATTACH_MAX_IMG=64*1024*1024;
+const ATTACH_MAX_BYTES=8*1024*1024;
+function tokensOf(chars){return Math.round(chars/1.5)}
+async function estimateChars(file){
+  if(TEXT_EXT.test(file.name)){const t=await file.text();return t.replace(/\s+/g,' ').length}
+  if(/\.(docx|docm)$/i.test(file.name)){const r=await extractDocxText(file);return r.replace(/\s+/g,' ').length}
+  if(/\.pdf$/i.test(file.name)){const r=await extractPdfChunks(file);return r.chars}
+  return -1;
+}
+function purposeOf(name){
+  if(/\.(pdf|doc|docx|docm|ppt|pptx|rtf)$/i.test(name))return 'rich_layout_recognition';
+  return 'user_data';
+}
+async function uploadAttachment(file){
+  const item={name:file.name,size:file.size,uploading:true};
+  pendingFiles.push(item);renderPending();
+  const drop=()=>{pendingFiles=pendingFiles.filter(x=>x!==item);renderPending()};
+  const isText=TEXT_EXT.test(file.name);
+  try{
+    if(isText){
+      try{
+        const t=await file.text();
+        const chars=t.replace(/\s+/g,' ').length;
+        if(chars>ATTACH_MAX_CHARS){
+          drop();
+          toast(t('attachTooLong').replace('%s',Math.round(chars/1000)).replace('%s',tokensOf(chars)),8000);
+          return;
+        }
+      }catch(e){}
+    }else{
+      const doc=/\.(pdf|doc|docx|docm|ppt|pptx|rtf)$/i.test(file.name);
+      const cap=doc?ATTACH_MAX_DOC:ATTACH_MAX_TEXT;
+      if(file.size>cap){
+        drop();
+        toast(t('attachTooBigSize').replace('%s',(file.size/1048576).toFixed(1)),6000);
+        return;
+      }
+    }
+    const id=await uploadOne(file.name,file,purposeOf(file.name));
+    item.id=id;item.uploading=false;renderPending();
+  }catch(e){
+    drop();
+    const msg=(e&&e.message)||'';
+    if(/413|too large|file too big|size/i.test(msg))toast(t('attachTooBigSize').replace('%s',(file.size/1048576).toFixed(1)),6000);
+    else toast(t('uploadFail')+' · '+msg.slice(0,80),6000);
+  }
 }
 function renderPending(){
   const box=$('#previews');box.innerHTML='';
@@ -3917,7 +4338,7 @@ function renderPending(){
     const d=document.createElement('span');d.className='filechip';
     const nm=document.createElement('span');nm.className='nm';nm.textContent=f.name;
     d.appendChild(nm);
-    const st=document.createElement('span');st.className='st';st.textContent=f.uploading?t('uploading'):(f.failed?'×':'');
+    const st=document.createElement('span');st.className='st';st.textContent=f.uploading?t('docProcessing'):(f.failed?'×':'');
     d.appendChild(st);
     const x=document.createElement('span');x.className='rm';x.textContent='×';
     x.onclick=()=>{pendingFiles.splice(i,1);renderPending()};
