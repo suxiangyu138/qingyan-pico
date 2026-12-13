@@ -1,10 +1,10 @@
 {
-  "version": "2.2.3",
-  "versionCode": 124,
-  "url": "app-2.2.3.apk",
-  "apkUrl": "https://suxiangyu.top/download/app-2.2.3.apk",
+  "version": "2.2.4",
+  "versionCode": 134,
+  "url": "app-2.2.4.apk",
+  "apkUrl": "https://suxiangyu.top/download/app-2.2.4.apk",
   "size": "约 2 MB",
   "requires": "Android 8.0 及以上",
   "updated": "2026-12-13",
-  "notes": "原生亮色与多主题；智能补全；代码高亮重做；完整上下文与自动压缩；美元与公式渲染修复；PDF 按回答标题命名"
+  "notes": "长代码默认展开与全屏；代码导出为源文件；手机换行电脑发送；界面文字与全选范围收紧；PDF 按回答标题命名"
 }
