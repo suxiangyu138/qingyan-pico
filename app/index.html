@@ -29,7 +29,7 @@
   --sans:system-ui,-apple-system,"Segoe UI Variable Text","Segoe UI","MiSans","HarmonyOS Sans SC","PingFang SC","Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
   --code-font:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   --mono:var(--code-font);
-  --c-com:#9a9aa0;--c-str:#3f7a5c;--c-num:#9a6420;--c-kw:#6a5acd;--c-fn:#3d5a9a;
+  --accent:#2f6fed;--accent-ink:#fff;--c-com:#9a9aa0;--c-str:#2f7a52;--c-num:#9a6420;--c-kw:#6a5acd;--c-fn:#2f5d9a;--c-type:#0f7b8a;--c-attr:#b0552a;--c-op:#6b6b72;
 }
 html[data-theme="dark"]{
   --bg:#0b0b0c;--fg:#f5f5f7;--muted:#98989d;--line:rgba(255,255,255,.10);
@@ -37,7 +37,7 @@ html[data-theme="dark"]{
   --ink:#f5f5f7;--ink-soft:rgba(255,255,255,.28);--bubble:#262628;--code:#1b1b1d;
   --shadow:0 16px 44px rgba(0,0,0,.55);--shadow-sm:0 2px 10px rgba(0,0,0,.4);
   --hl:inset 0 1px 0 rgba(255,255,255,.06);
-  --c-com:#75757c;--c-str:#8dbfa2;--c-num:#d6a76a;--c-kw:#a99be0;--c-fn:#8fb0e8;
+  --accent:#5b8cff;--accent-ink:#0b0b0c;--c-com:#75757c;--c-str:#8fceac;--c-num:#d6a76a;--c-kw:#b3a6ea;--c-fn:#8fb0e8;--c-type:#6fd3df;--c-attr:#e0a075;--c-op:#9a9aa2;
 }
 html,body{height:100%;margin:0;overflow:hidden;position:fixed;inset:0;width:100%}
 body{background:var(--bg);color:var(--fg);font:13px/1.6 var(--sans);overscroll-behavior:none;-webkit-font-smoothing:antialiased;letter-spacing:.1px}
@@ -158,7 +158,7 @@ td{min-width:72px;max-width:280px;white-space:normal}
 .copybtn:active{color:var(--fg);border-color:var(--fg)}
 .codeblock pre{margin:0;padding:12px 14px;overflow:auto;max-height:320px;scrollbar-width:thin}
 .codeblock pre code{background:none;border:0;padding:0;font-family:var(--mono);font-size:var(--fs-code);line-height:1.75;letter-spacing:.25px;display:block;white-space:pre;font-feature-settings:'calt' 0,'liga' 0;tab-size:4}
-.tk-c{color:var(--c-com)}.tk-s{color:var(--c-str)}.tk-n{color:var(--c-num)}.tk-k{color:var(--c-kw)}.tk-f{color:var(--c-fn)}
+.tk-c{color:var(--c-com);font-style:italic}.tk-s{color:var(--c-str)}.tk-n{color:var(--c-num)}.tk-k{color:var(--c-kw);font-weight:600}.tk-f{color:var(--c-fn)}.tk-t{color:var(--c-type)}.tk-a{color:var(--c-attr)}.tk-o{color:var(--c-op)}.codeblock.wrap pre code{white-space:pre-wrap;word-break:break-word}.codehead .ctools{display:flex;gap:10px;align-items:center}.codehead button{font-size:10px;color:var(--muted)}
 .actions{display:flex;gap:6px;margin-top:8px;color:var(--muted);font-size:10.5px}
 .actions .cbtn{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:transparent}
 .actions .cbtn.ok{color:var(--fg);border-color:var(--fg)}
@@ -200,7 +200,7 @@ td{min-width:72px;max-width:280px;white-space:normal}
 .chips{display:flex;gap:6px;margin-bottom:7px;padding-left:2px;overflow-x:auto;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;white-space:nowrap;flex:0 0 auto}
-.chip.on{color:var(--fg);border-color:var(--fg)}
+.chip.on{color:var(--accent);border-color:var(--accent)}
 .chip .lvt{font-size:10px;font-weight:600;opacity:.72}
 .chip.model{color:var(--fg);font-weight:500}
 .previews{display:none;gap:8px;padding:0 2px 8px;overflow-x:auto}
@@ -224,7 +224,7 @@ td{min-width:72px;max-width:280px;white-space:normal}
 .inputwrap:focus-within{border-color:var(--ink-soft);background:var(--inputbg)}
 #input{flex:1;border:0;outline:0;background:none;color:var(--fg);font:inherit;font-size:13px;line-height:1.5;resize:none;max-height:116px;padding:5px 0}
 #input::placeholder{color:var(--muted)}
-.send{width:32px;height:32px;flex:0 0 auto;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.send{width:32px;height:32px;flex:0 0 auto;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
 .send.stop{background:var(--fg);color:var(--bg)}
 .iconbtn.active{background:var(--soft);color:var(--fg)}
 .incogbar{display:none;flex:0 0 auto;padding:6px 16px;font-size:10.5px;line-height:1.5;color:var(--muted);background:var(--soft);border-bottom:1px solid var(--line);text-align:center}
@@ -291,7 +291,7 @@ a.tile{text-decoration:none}
 .mini:active{background:var(--soft)}
 .danger{color:#c0392b}
 .sheetfoot{position:sticky;bottom:-24px;margin:4px -18px -24px;padding:10px 18px calc(18px + env(safe-area-inset-bottom));background:var(--panel-2);border-top:1px solid var(--line)}
-.primary{width:100%;height:44px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:600;letter-spacing:.2px}
+.primary{width:100%;height:44px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-size:12.5px;font-weight:600;letter-spacing:.2px}
 .primary:active{opacity:.9}
 .mrow{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line)}
 .mrow:last-child{border-bottom:0}
@@ -304,7 +304,7 @@ a.tile{text-decoration:none}
 .switch input{position:absolute;opacity:0;width:0;height:0}
 .switch i{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:.2s}
 .switch i::after{content:'';position:absolute;width:19px;height:19px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.switch input:checked+i{background:var(--fg)}
+.switch input:checked+i{background:var(--accent)}
 .switch input:checked+i::after{transform:translateX(17px)}
 .mswitch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;margin-bottom:10px;border-radius:11px;border:1px solid var(--line);background:transparent}
 .mswitch b{display:block;font-size:11.5px;font-weight:600}
@@ -321,6 +321,9 @@ a.tile{text-decoration:none}
 .fontrow label{display:block;font-size:12px;margin-bottom:8px}
 .fontpick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .fontpick button{height:36px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:12px;letter-spacing:0}
+.accentpick{display:flex;gap:10px;flex-wrap:wrap}
+.accentpick button{width:26px;height:26px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.accentpick button.on{border-color:var(--fg)}
 .fontpick button.on{border-color:var(--fg);background:var(--soft)}
 .sliderrow label{font-size:11.5px;width:70px;color:var(--fg)}
 .sliderrow input[type=range]{flex:1;accent-color:var(--fg);height:20px}
@@ -434,6 +437,9 @@ a.tile{text-decoration:none}
 .projconvs .pconv{display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13px}
 .projconvs .pconv .pt{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .projconvs .pconv .pd{font-size:10.5px;color:var(--muted)}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sugchip{font-size:11.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg)}
+.sugchip:active{background:var(--soft)}
 .ovhint{font-size:10.5px;color:var(--muted);text-align:center;margin-top:9px}
 #printRoot{display:none}
 @media print{
@@ -514,7 +520,7 @@ a.tile{text-decoration:none}
     <button class="iconbtn" id="btnMenu" aria-label="会话">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
-    <div class="title"><span id="chatTitle">轻言</span><span class="tsub" id="topVer">v2.2.2</span></div>
+    <div class="title"><span id="chatTitle">轻言</span><span class="tsub" id="topVer">v2.2.3</span></div>
     <button class="bal" id="balance" title="余额">¥—</button>
     <button class="iconbtn" id="btnIncog" aria-label="匿名对话">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 20L20 4"/></svg>
@@ -605,7 +611,7 @@ a.tile{text-decoration:none}
       <span data-i18n="about">关于作者</span>
       <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
     </button>
-    <div class="author"><span data-i18n="author">轻言 Pico</span> · <span id="verLabel">v2.2.2</span></div>
+    <div class="author"><span data-i18n="author">轻言 Pico</span> · <span id="verLabel">v2.2.3</span></div>
   </div>
 </aside>
 
@@ -652,6 +658,12 @@ a.tile{text-decoration:none}
     </div>
     <input type="file" id="restoreFile" accept="application/json,.json,.zip" multiple hidden>
     <div style="font-size:10px;color:var(--muted);margin-top:6px;line-height:1.6" data-i18n="importHelp">支持本应用备份 JSON、DeepSeek 客户端导出的整包 zip，或解压出来的 chat_sessions/*.json（可多选）</div>
+  </div>
+  <div class="field">
+    <div class="mswitch" style="margin-bottom:0">
+      <span><b data-i18n="smartMode">智能补全</b><em data-i18n="smartModeDesc">自动生成对话标题，并在回答下方给三条可能的追问，点一下填入输入框</em></span>
+      <label class="switch"><input type="checkbox" id="smartOn"><i></i></label>
+    </div>
   </div>
   <div class="field">
     <div class="mswitch" style="margin-bottom:0">
@@ -921,6 +933,20 @@ a.tile{text-decoration:none}
 <div class="sheet" id="appearSheet">
   <div class="bar"></div>
   <h2 data-i18n="appearance">外观</h2>
+  <div class="fontrow">
+    <label data-i18n="accentColor">主题色</label>
+    <div class="accentpick" id="accentPick">
+      <button data-c="native" title="原生亮色" style="background:#ffffff;box-shadow:inset 0 0 0 2px rgba(0,0,0,.15)"></button>
+      <button data-c="ink" style="background:#1d1d1f"></button>
+      <button data-c="red" style="background:#e5484d"></button>
+      <button data-c="orange" style="background:#e8730c"></button>
+      <button data-c="yellow" style="background:#d4a106"></button>
+      <button data-c="green" style="background:#2f9e57"></button>
+      <button data-c="blue" style="background:#2f6fed"></button>
+      <button data-c="indigo" style="background:#4b5bd8"></button>
+      <button data-c="violet" style="background:#8b5cf6"></button>
+    </div>
+  </div>
   <div class="sliderrow"><label data-i18n="fontSize">正文字号</label><input type="range" id="fsMsg" min="12" max="18" step="0.5"><output id="fsMsgOut"></output></div>
   <div class="sliderrow"><label data-i18n="codeSize">代码字号</label><input type="range" id="fsCode" min="11" max="16" step="0.5"><output id="fsCodeOut"></output></div>
   <div class="fontrow">
@@ -1018,7 +1044,7 @@ a.tile{text-decoration:none}
   <div class="about-row"><b data-i18n="email">邮箱</b><a href="mailto:suxiangyu_dev@foxmail.com">suxiangyu_dev@foxmail.com</a><button class="copybtn" id="copyMail" data-i18n="copy">复制</button></div>
   <div class="about-row"><b>GitHub</b><a href="https://github.com/suxiangyu138" target="_blank" rel="noopener">suxiangyu138</a></div>
   <div class="about-row"><b>Gitee</b><a href="https://gitee.com/suxiangyu138" target="_blank" rel="noopener">suxiangyu138</a></div>
-  <div class="about-row"><b data-i18n="version">版本</b><span id="aboutVer">v2.2.2</span></div>
+  <div class="about-row"><b data-i18n="version">版本</b><span id="aboutVer">v2.2.3</span></div>
   <button class="mini" id="btnForceUpdate" style="width:100%;margin-top:10px" data-i18n="forceUpdate">刷新到最新版</button>
   <div class="about-note" id="bootInfo" style="font-size:10px;opacity:.7"></div>
   <div class="about-note" data-i18n="aboutNote">个人开发版本，与 DeepSeek 官方无关，仅供社区自用参考。有问题或建议，发邮件到 suxiangyu_dev@foxmail.com，或在仓库提 issue。</div>
@@ -1040,7 +1066,7 @@ a.tile{text-decoration:none}
 (function(){
 "use strict";
 const $=s=>document.querySelector(s);
-const APP_VER='2.2.2';
+const APP_VER='2.2.3';
 const T_BOOT=performance.now();
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 if(IS_IOS)document.documentElement.classList.add('ios');
@@ -1055,12 +1081,12 @@ zh:{
   memEmpty:'还没有记忆。聊天里说「帮我保存这个记忆」，或在上面手动添加。',
   personalPh:'比如：我是计算机专业大三，方向 Java 后端；回答用中文，先给结论，代码简洁不写注释；不要用 emoji。',
   chooseModel:'选择模型',installBar:'把它装到桌面，点开就能聊',install:'安装',ph:'给 DeepSeek 发送消息',
-  think:'深度思考',search:'联网搜索',copyAll:'复制全文',copyMd:'Markdown',regen:'重新生成',copy:'复制',
+  think:'深度思考',search:'联网搜索',copyAll:'复制全文',wrapCode:'换行',nowrapCode:'不换行',copy:'复制',copyMd:'Markdown',regen:'重新生成',copy:'复制',
   greetingLate:'夜深了',greetingMorning:'早上好',greetingNoon:'中午好',greetingAfternoon:'下午好',greetingEvening:'晚上好',
   greetSub:'今天想聊点什么',userName:'朋友',chatsEmpty:'还没有对话',
   gToday:'今天',gYesterday:'昨天',gWeek:'7 天内',gEarlier:'更早',
   metaIn:'输入',metaHit:'缓存命中',metaOut:'输出',metaThink:'思考',thisChat:'本对话',
-  loading:'加载中…',forceUpdate:'刷新到最新版',forceAsk:'会清掉界面缓存并重新加载，需要 dsh-go 正在运行，否则会打不开。对话和 Key 不会丢。',optCamera:'拍照',optGallery:'相册',optFile:'文件',uploading:'处理中',uploadFail:'文件处理失败',tooBig:'文件超过 30MB',unsupported:'这个格式暂时不支持',waitUpload:'文件还在处理中',fileAsk:'看看这个文件',exportTitle:'导出这条回答',exportTxt:'纯文本',exported:'已导出',exportShare:'导出',exportHint:'Markdown 保留格式；纯文本去掉标记；PDF 走系统打印，在弹出的面板里选「另存为 PDF」。',pin:'置顶',usage:'用量',uToday:'今日',uMonth:'本月',uTotal:'总计',uBal:'余额',uExport:'导出 CSV',usageNote:'总计为本机累计，删会话、换版本、清缓存都不会清零；金额按接口返回的用量估算，以官方账单为准。',uEmpty:'还没有可统计的记录',uiScale:'界面缩放',cont:'继续',provider:'服务商',custom:'自定义',baseUrl:'接口地址',modelName:'模型名',providerKey:'该服务商 Key（留空用上面那把）',storage:'存储',storageText:'文本数据',chatsUnit:' 个会话',storageImg:'图片缓存',storageFiles:'张图片',clearImg:'清理图片缓存',cleared:'已清理',loadMore:'加载更早的消息',saveImg:'保存图片',importTitle:'导入对话',importZip:'这是压缩包，请先解压再选择里面的 json 文件',importZipOld:'当前浏览器版本太旧，无法直接解压，请先解压后再选 JSON',importZipBad:'这个压缩包里没有找到 chat_sessions 会话文件',importZipAsk:'压缩包里有 %s 个会话，解压后约 %s MB。会全部导入，占用的本机空间也是这个量级，导入过程中不要锁屏。继续吗？',importZipBusy:'正在导入 %s / %s',importZipDone:'导入完成：新增 %s，跳过或失败 %s',pasteAdd:'已粘贴 %s 张图片',mmdFail:'这段图表代码 mermaid 解析不了，已按原样显示',mmdRetry:'重新渲染',mmdDrawing:'正在重新绘制…',updLatest:'已是最新版本',updFail:'检查更新失败，请检查网络',updAsk:'发现新版本 %s，当前 %s。立即刷新？',updRefreshing:'正在更新…',importZipRest:'，其余因本地空间不足未导入',importDone:'导入完成：新增 ',importSkip:'，跳过 ',importHelp:'支持本应用备份 JSON，或 DeepSeek 客户端导出的 chat_sessions/*.json（可多选）',deleted:'已删除',backup:'导出备份',restore:'导入备份',restoreAsk:'导入会覆盖当前全部对话与设置，确定继续？',restored:'已恢复',backupDone:'备份已导出',backupFail:'备份文件解析失败',searchPh:'搜索对话',noResult:'没有匹配的对话',updating:'正在刷新缓存…',updatedTo:'已更新到 ',unpin:'取消置顶',lock:'锁定',unlock:'取消锁定',delChat:'删除对话',protectedHint:'置顶或锁定的对话不能删除',tagPin:'置顶',tagLock:'锁定',ctx:'上下文',sources:'参考来源',memSaved:'已存入记忆：',thinking:'正在深度思考…',thinkTitle:'推理强度',thinkOff:'关闭',thinkOffDesc:'直接回答，最快，适合闲聊和查资料',thinkLow:'低',thinkLowDesc:'简单推理，几秒出结果，最省 token',thinkHigh:'高',thinkHighDesc:'官方默认档，多数问题够用',thinkMax:'最高',thinkMaxDesc:'复杂推导、写代码、算题，更慢但更完整',incogTitle:'匿名对话',incogSub:'关闭即消失',incogOn:'已进入匿名对话，退出后不会保留',incogExitAsk:'这段对话不会保留，确定退出？',incogGone:'匿名对话已清空',incogHint:'本对话不保存、不进历史、不写入记忆；会读取你的个性化与长期记忆。退出后无法找回',ovTook:'用时 ',ovCacheHit:'命中',ovSub:'共 %s 字，本次生成按 token 计费',ovStep1:'正在整理上下文',ovStep2:'正在提炼要点',ovStep3:'正在排版',ovHintLoading:'生成中，请稍候',ovHintReady:'选一个格式，保存到手机',ovEmpty:'没有生成内容，请重试',ovFailed:'生成失败，可点右上角重新生成',ovNoMsgs:'这段对话还没有内容',ovMsgUnit:' 条消息',ovSysPrompt:'你是一位资深的技术会议记录整理者，只做归纳，不新增事实、不做评价、不补充对话里没有的信息。任务是把对话整理成一份可以直接归档的中文概览。\n\n严格按下面的结构输出，使用 Markdown：\n# 对话概览：<一句话主题，12 字以内>\n## 一、背景与目标\n## 二、核心结论\n## 三、分点要点\n## 四、关键数据与定义\n## 五、待办与后续\n## 六、附注\n\n写作规则：\n1. 每个二级标题下的内容用无序列表或有序列表，二级标题必须带中文序号，缺内容的章节整节省略，不要写“暂无”。\n2. 核心结论给 3 到 6 条，每条一句话，不超过 40 字，直接写结论，不写推导过程。\n3. 分点要点按主题拆成 2 到 5 组，每组用 ### 三级标题（写主题名，不带序号），组内 2 到 5 条。\n4. 关键数据与定义只收录对话中出现过的数字、版本号、参数、命令、术语，没有就省略本节。\n5. 待办与后续写明确的下一步动作，以动词开头；没有就省略本节。\n6. 全篇使用陈述句，禁止出现“用户说”“助手回答”“我”“你”这类第一二人称。\n7. 不要复述对话原文，不要出现“总之”“综上”“以上就是”“希望对你有所帮助”这类套话。\n8. 专有名词、代码标识符、版本号保持原样，不要翻译或改写。\n9. 全篇控制在 400 到 900 字，宁可少写也不要为凑字数重复。',ovUserPrompt:'下面是这段对话的完整内容（共 %s 条消息）。请按规则输出概览文档，从一级标题开始，直接输出正文，不要任何前言、解释或结语。\n\n',ovEditBtn:'编辑',ovPreview:'预览',chatsUnit:' 个对话',projects:'项目',newProject:'新建',projNew:'新建项目',projRename:'重命名项目',projName:'项目名称',projDesc:'简介（可选）',projSaved:'项目已保存',projNeedName:'给项目起个名字',projEmpty:'还没有项目。新建一个，把相关的对话放进去，共享一段项目记忆。',projUntitled:'未命名项目',projNoChats:'这个项目还没有对话',projChatCreated:'已在该项目下新建对话',projDelete:'删除项目',projDelAsk:'删除这个项目？里面的对话会保留，变回未分组。',projDeleted:'项目已删除',projMemBtn:'项目记忆',projMemDesc:'在本项目的对话里说「记住…」会存到这里，供所有子对话共用',projMemAuto:'自动收录',projMemEmpty:'还没有项目记忆',projMenuAsk:'项目操作',branchTag:'分支',branchMade:'已从这条消息创建分支',ovMenu:'导出概览',pdfModeLabel:'PDF 处理方式',pdfModeAuto:'自动',pdfModeUp:'直接上传',pdfModeLocal:'本地读字',pdfModeHint:'直接上传保留排版与图片，但受单次 32768 tokens 限制；本地读字不限大小，只读文字层。',enhanceMode:'优化输出',enhanceModeDesc:'开启后统一排版与公式渲染，输出更稳定、更易读；关闭则直接使用官方接口的原生风格',enhanceOnTip:'已开启优化输出，下一条生效',enhanceOffTip:'已关闭，恢复官方原生风格',nativeModeDesc:'只发送对话与你的设定（个性化、记忆、项目、角色），不加本项目写的系统提示词',nativeOnTip:'已切到原生模式，下一条生效',nativeOffTip:'已恢复增强模式',nativeRoleTip:'一键原生已开启，角色不生效',roleTitle:'角色',roleNew:'新建角色',roleEdit:'编辑角色',roleNone:'不使用角色',roleNoneDesc:'按默认方式回答，不附加任何设定',roleEmpty:'还没有角色。新建一个，写上你希望它扮演的身份与规则，保存后就能给任意对话使用。',roleNameLabel:'名称',roleNamePh:'例如：Java 面试官',rolePromptLabel:'提示词',rolePromptPh:'你是一名大厂技术面试官，一次只问一个问题……',roleTip:'这段文字会加入系统提示词，每次对话都会发送，写得越长费用越高。',roleNote:'角色只作用于当前对话，随时可以切换或关闭。',roleSaved:'角色已保存',roleOn:'已启用角色：',roleOff:'已关闭角色',roleNeedName:'给角色起个名字',roleNeedPrompt:'提示词不能为空',roleDelAsk:'删除这个角色？用过它的对话会变回默认。',thinkNote:'官方只有低、高、最高三档，默认高。越高推理 token 越多，费用越高；改完对下一条消息生效。',thought:'已深度思考',
+  loading:'加载中…',forceUpdate:'刷新到最新版',forceAsk:'会清掉界面缓存并重新加载，需要 dsh-go 正在运行，否则会打不开。对话和 Key 不会丢。',optCamera:'拍照',optGallery:'相册',optFile:'文件',uploading:'处理中',uploadFail:'文件处理失败',tooBig:'文件超过 30MB',unsupported:'这个格式暂时不支持',waitUpload:'文件还在处理中',fileAsk:'看看这个文件',exportTitle:'导出这条回答',exportTxt:'纯文本',exported:'已导出',exportShare:'导出',exportHint:'Markdown 保留格式；纯文本去掉标记；PDF 走系统打印，在弹出的面板里选「另存为 PDF」。',pin:'置顶',usage:'用量',uToday:'今日',uMonth:'本月',uTotal:'总计',uBal:'余额',uExport:'导出 CSV',usageNote:'总计为本机累计，删会话、换版本、清缓存都不会清零；金额按接口返回的用量估算，以官方账单为准。',uEmpty:'还没有可统计的记录',uiScale:'界面缩放',cont:'继续',provider:'服务商',custom:'自定义',baseUrl:'接口地址',modelName:'模型名',providerKey:'该服务商 Key（留空用上面那把）',storage:'存储',storageText:'文本数据',chatsUnit:' 个会话',storageImg:'图片缓存',storageFiles:'张图片',clearImg:'清理图片缓存',cleared:'已清理',loadMore:'加载更早的消息',saveImg:'保存图片',importTitle:'导入对话',importZip:'这是压缩包，请先解压再选择里面的 json 文件',importZipOld:'当前浏览器版本太旧，无法直接解压，请先解压后再选 JSON',importZipBad:'这个压缩包里没有找到 chat_sessions 会话文件',importZipAsk:'压缩包里有 %s 个会话，解压后约 %s MB。会全部导入，占用的本机空间也是这个量级，导入过程中不要锁屏。继续吗？',importZipBusy:'正在导入 %s / %s',importZipDone:'导入完成：新增 %s，跳过或失败 %s',pasteAdd:'已粘贴 %s 张图片',mmdFail:'这段图表代码 mermaid 解析不了，已按原样显示',mmdRetry:'重新渲染',mmdDrawing:'正在重新绘制…',updLatest:'已是最新版本',updFail:'检查更新失败，请检查网络',updAsk:'发现新版本 %s，当前 %s。立即刷新？',updRefreshing:'正在更新…',importZipRest:'，其余因本地空间不足未导入',importDone:'导入完成：新增 ',importSkip:'，跳过 ',importHelp:'支持本应用备份 JSON，或 DeepSeek 客户端导出的 chat_sessions/*.json（可多选）',deleted:'已删除',backup:'导出备份',restore:'导入备份',restoreAsk:'导入会覆盖当前全部对话与设置，确定继续？',restored:'已恢复',backupDone:'备份已导出',backupFail:'备份文件解析失败',searchPh:'搜索对话',noResult:'没有匹配的对话',updating:'正在刷新缓存…',updatedTo:'已更新到 ',unpin:'取消置顶',lock:'锁定',unlock:'取消锁定',delChat:'删除对话',protectedHint:'置顶或锁定的对话不能删除',tagPin:'置顶',tagLock:'锁定',ctx:'上下文',sources:'参考来源',memSaved:'已存入记忆：',thinking:'正在深度思考…',thinkTitle:'推理强度',thinkOff:'关闭',thinkOffDesc:'直接回答，最快，适合闲聊和查资料',thinkLow:'低',thinkLowDesc:'简单推理，几秒出结果，最省 token',thinkHigh:'高',thinkHighDesc:'官方默认档，多数问题够用',thinkMax:'最高',thinkMaxDesc:'复杂推导、写代码、算题，更慢但更完整',incogTitle:'匿名对话',incogSub:'关闭即消失',incogOn:'已进入匿名对话，退出后不会保留',incogExitAsk:'这段对话不会保留，确定退出？',incogGone:'匿名对话已清空',incogHint:'本对话不保存、不进历史、不写入记忆；会读取你的个性化与长期记忆。退出后无法找回',ovTook:'用时 ',ovCacheHit:'命中',ovSub:'共 %s 字，本次生成按 token 计费',ovStep1:'正在整理上下文',ovStep2:'正在提炼要点',ovStep3:'正在排版',ovHintLoading:'生成中，请稍候',ovHintReady:'选一个格式，保存到手机',ovEmpty:'没有生成内容，请重试',ovFailed:'生成失败，可点右上角重新生成',ovNoMsgs:'这段对话还没有内容',ovMsgUnit:' 条消息',ovSysPrompt:'你是一位资深的技术会议记录整理者，只做归纳，不新增事实、不做评价、不补充对话里没有的信息。任务是把对话整理成一份可以直接归档的中文概览。\n\n严格按下面的结构输出，使用 Markdown：\n# 对话概览：<一句话主题，12 字以内>\n## 一、背景与目标\n## 二、核心结论\n## 三、分点要点\n## 四、关键数据与定义\n## 五、待办与后续\n## 六、附注\n\n写作规则：\n1. 每个二级标题下的内容用无序列表或有序列表，二级标题必须带中文序号，缺内容的章节整节省略，不要写“暂无”。\n2. 核心结论给 3 到 6 条，每条一句话，不超过 40 字，直接写结论，不写推导过程。\n3. 分点要点按主题拆成 2 到 5 组，每组用 ### 三级标题（写主题名，不带序号），组内 2 到 5 条。\n4. 关键数据与定义只收录对话中出现过的数字、版本号、参数、命令、术语，没有就省略本节。\n5. 待办与后续写明确的下一步动作，以动词开头；没有就省略本节。\n6. 全篇使用陈述句，禁止出现“用户说”“助手回答”“我”“你”这类第一二人称。\n7. 不要复述对话原文，不要出现“总之”“综上”“以上就是”“希望对你有所帮助”这类套话。\n8. 专有名词、代码标识符、版本号保持原样，不要翻译或改写。\n9. 全篇控制在 400 到 900 字，宁可少写也不要为凑字数重复。',ovUserPrompt:'下面是这段对话的完整内容（共 %s 条消息）。请按规则输出概览文档，从一级标题开始，直接输出正文，不要任何前言、解释或结语。\n\n',ovEditBtn:'编辑',ovPreview:'预览',chatsUnit:' 个对话',projects:'项目',newProject:'新建',projNew:'新建项目',projRename:'重命名项目',projName:'项目名称',projDesc:'简介（可选）',projSaved:'项目已保存',projNeedName:'给项目起个名字',projEmpty:'还没有项目。新建一个，把相关的对话放进去，共享一段项目记忆。',projUntitled:'未命名项目',projNoChats:'这个项目还没有对话',projChatCreated:'已在该项目下新建对话',projDelete:'删除项目',projDelAsk:'删除这个项目？里面的对话会保留，变回未分组。',projDeleted:'项目已删除',projMemBtn:'项目记忆',projMemDesc:'在本项目的对话里说「记住…」会存到这里，供所有子对话共用',projMemAuto:'自动收录',projMemEmpty:'还没有项目记忆',projMenuAsk:'项目操作',branchTag:'分支',branchMade:'已从这条消息创建分支',ovMenu:'导出概览',pdfModeLabel:'PDF 处理方式',pdfModeAuto:'自动',pdfModeUp:'直接上传',pdfModeLocal:'本地读字',pdfModeHint:'直接上传保留排版与图片，但受单次 32768 tokens 限制；本地读字不限大小，只读文字层。',smartMode:'智能补全',smartModeDesc:'自动生成对话标题，并在回答下方给出三条追问建议，点一下填入输入框',smartOnTip:'已开启智能补全',smartOffTip:'已关闭智能补全',enhanceMode:'优化输出',enhanceModeDesc:'开启后统一排版与公式渲染，输出更稳定、更易读；关闭则直接使用官方接口的原生风格',enhanceOnTip:'已开启优化输出，下一条生效',enhanceOffTip:'已关闭，恢复官方原生风格',nativeModeDesc:'只发送对话与你的设定（个性化、记忆、项目、角色），不加本项目写的系统提示词',nativeOnTip:'已切到原生模式，下一条生效',nativeOffTip:'已恢复增强模式',nativeRoleTip:'一键原生已开启，角色不生效',roleTitle:'角色',roleNew:'新建角色',roleEdit:'编辑角色',roleNone:'不使用角色',roleNoneDesc:'按默认方式回答，不附加任何设定',roleEmpty:'还没有角色。新建一个，写上你希望它扮演的身份与规则，保存后就能给任意对话使用。',roleNameLabel:'名称',roleNamePh:'例如：Java 面试官',rolePromptLabel:'提示词',rolePromptPh:'你是一名大厂技术面试官，一次只问一个问题……',roleTip:'这段文字会加入系统提示词，每次对话都会发送，写得越长费用越高。',roleNote:'角色只作用于当前对话，随时可以切换或关闭。',roleSaved:'角色已保存',roleOn:'已启用角色：',roleOff:'已关闭角色',roleNeedName:'给角色起个名字',roleNeedPrompt:'提示词不能为空',roleDelAsk:'删除这个角色？用过它的对话会变回默认。',thinkNote:'官方只有低、高、最高三档，默认高。越高推理 token 越多，费用越高；改完对下一条消息生效。',thought:'已深度思考',
   searchNow:'正在联网搜索：',openNow:'正在打开网页：',findNow:'正在网页内查找：',readNow:'正在阅读链接：',toolNow:'正在调用联网能力…',
   stopped:'（已停止）',netErr:'网络错误，请重试',reqFail:'请求失败（',keyBad:'API Key 无效或已过期',noBalance:'账户余额不足',
   tooOften:'请求太频繁或并发超限，稍后再试',genFail:'生成失败',
@@ -1068,7 +1094,7 @@ zh:{
   selectedN:'已选 ',saved:'已保存',cleared:'已清空',pasted:'已粘贴',clipEmpty:'剪贴板是空的',clipFail:'读取剪贴板失败，请手动输入',
   copied:'已复制',copiedAll:'全文已复制',copiedMd:'Markdown 已复制',memDup:'这条记忆已经有了',memOn:'已开启自动识别记忆',memOff:'已关闭自动识别记忆',
   memDone:'已存入记忆：',persSaved:'个性化已保存',switched:'已切换到 ',imgOnly:'图片',imgFlash:'图片由 V4.1 Flash 识别',
-  pdfSplit:'已按页拆成 %s 份，逐份阅读后汇总回答',pdfTextDone:'已读取 %s 页，共 %s 字，将分段提炼后回答',docxTextDone:'已读取文档 %s 字，将分段提炼后回答',pdfChunkReading:'正在读取片段 %s / %s：%s',splitUploadFail:'有 %s 份切片上传失败',splitUploadReason:'重试失败后可点标签上的 × 移除，再重新选文件',uploadFailedRetry:'有附件上传失败，请移除后重试',attachTooBig:'文件过大，暂不支持上传，请拆分后再试',attachTooBigSize:'文件超过 8 MB 上限（当前 %s MB），过大不支持上传，请拆分后再试',attachTooLong:'文档约 %s 千字、%s tokens，超过单次 3.2 万上限，请拆分或导出更小的文件',maxFiles:'单条消息最多 50 个附件',batchNoFiles:'这条消息没有附件',batchReading:'正在读取 %s / %s：%s',batchEmpty:'没有从附件里提取到内容',batchMerging:'正在合并摘要 %s / %s',docProcessing:'文档正在处理中…',docReady:'文档已就绪，可以直接提问',batchFail:'逐份读取失败：',maxImg:'数量已达上限',imgFail:'这张图片读取失败',storageFull:'本地空间不足，最早的图片已清理',searchBill:'联网搜索由 DeepSeek 服务端完成，按 Token 计费',
+  pdfSplit:'已按页拆成 %s 份，逐份阅读后汇总回答',pdfTextDone:'已读取 %s 页，共 %s 字，将分段提炼后回答',docxTextDone:'已读取文档 %s 字，将分段提炼后回答',pdfChunkReading:'正在读取片段 %s / %s：%s',splitUploadFail:'有 %s 份切片上传失败',splitUploadReason:'重试失败后可点标签上的 × 移除，再重新选文件',uploadFailedRetry:'有附件上传失败，请移除后重试',attachTooBig:'文件过大，暂不支持上传，请拆分后再试',attachTooBigSize:'文件超过 8 MB 上限（当前 %s MB），过大不支持上传，请拆分后再试',attachTooLong:'文档约 %s 千字、%s tokens，超过单次 3.2 万上限，请拆分或导出更小的文件',maxFiles:'单条消息最多 50 个附件',batchNoFiles:'这条消息没有附件',batchReading:'正在读取 %s / %s：%s',batchEmpty:'没有从附件里提取到内容',batchMerging:'正在合并摘要 %s / %s',docProcessing:'文档正在处理中…',docReady:'文档已就绪，可以直接提问',compacting:'上下文接近上限，正在压缩早期对话…',compacted:'已压缩早期上下文，可以继续提问',batchFail:'逐份读取失败：',maxImg:'数量已达上限',imgFail:'这张图片读取失败',storageFull:'本地空间不足，最早的图片已清理',searchBill:'联网搜索由 DeepSeek 服务端完成，按 Token 计费',
   openInBrowser:'地址已复制，粘贴到 Chrome 打开',installTip:'请用浏览器菜单里的「添加到主屏幕」',newTitle:'新对话',imgAsk:'看看这张图片',
   on:'开启 · ',onSet:'开启 · 已设置',onUnset:'开启 · 未设置',off:'已关闭',count:' 条',sec:' 秒）',
   modelFlash:'日常首选，快、便宜，支持图片',modelPro:'更强推理，复杂问题更稳，略慢略贵',
@@ -1076,7 +1102,7 @@ zh:{
   install3:'桌面出现「轻言」，点开即用',install4:'Chrome、Edge、部分国产浏览器都支持；微信/QQ 的内置浏览器装不了。',
   balance:'余额',balanceFail:'余额获取失败',balanceHint:'点击刷新余额',
   edit:'编辑',editTitle:'编辑消息',send:'发送',cancel:'取消',
-  appearance:'外观',nickname:'称呼（可选）',nicknamePh:'留空就只显示问候语',welcomeTitle:'你好，我是 DeepSeek',welcomeSub:'先告诉我怎么称呼你，之后都可以在设置里改',welcomePh:'你的称呼，可以留空',skip:'跳过',start:'开始使用',fontSize:'正文字号',codeSize:'代码字号',codeFont:'代码字体',fontSwitched:'已切换代码字体',help:'使用说明',guide:'新手引导',guideOk:'知道了',guideGo:'去填 Key',guideFull:'完整说明',guideHint:'不知道什么是 API Key？看新手引导',repo:'仓库',author:'轻言 Pico',about:'关于作者',testConn:'测试连接',testing:'测试中…',keyOk:'连接正常',keyFail:'连接失败',
+  appearance:'外观',nickname:'称呼（可选）',nicknamePh:'留空就只显示问候语',welcomeTitle:'你好，我是 DeepSeek',welcomeSub:'先告诉我怎么称呼你，之后都可以在设置里改',welcomePh:'你的称呼，可以留空',skip:'跳过',start:'开始使用',accentColor:'主题',fontSize:'正文字号',codeSize:'代码字号',codeFont:'代码字体',fontSwitched:'已切换代码字体',help:'使用说明',guide:'新手引导',guideOk:'知道了',guideGo:'去填 Key',guideFull:'完整说明',guideHint:'不知道什么是 API Key？看新手引导',repo:'仓库',author:'轻言 Pico',about:'关于作者',testConn:'测试连接',testing:'测试中…',keyOk:'连接正常',keyFail:'连接失败',
   aboutSub:'一个人写的小工具',email:'邮箱',version:'版本',copy:'复制',
   aboutNote:'个人开发版本，与 DeepSeek 官方无关，仅供社区自用参考。有问题或建议，发邮件到 suxiangyu_dev@foxmail.com，或在仓库提 issue。',
   chatLabel:'对话',privacyLabel:'隐私',
@@ -1103,7 +1129,7 @@ en:{
   greetSub:"What's on your mind",userName:'Suxiangyu',chatsEmpty:'No chats yet',
   gToday:'Today',gYesterday:'Yesterday',gWeek:'Previous 7 days',gEarlier:'Earlier',
   metaIn:'In',metaHit:'cached',metaOut:'Out',metaThink:'Thinking',thisChat:'This chat',
-  loading:'Loading…',forceUpdate:'Reload latest version',forceAsk:'Clears the UI cache and reloads. dsh-go must be running or the page will fail. Chats and keys are kept.',optCamera:'Camera',optGallery:'Photos',optFile:'File',uploading:'Processing',uploadFail:'Upload failed',tooBig:'File is over 30MB',unsupported:'Unsupported format',waitUpload:'File is still processing',fileAsk:'Check this file',exportTitle:'Export this answer',exportTxt:'Plain text',exported:'Exported',exportShare:'Export',exportHint:'Markdown keeps formatting; plain text strips markers; PDF uses the system print dialog and pick Save as PDF.',pin:'Pin',usage:'Usage',uToday:'Today',uMonth:'Month',uTotal:'All time',uBal:'Balance',uExport:'Export CSV',usageNote:'The all-time total is kept on this device and never resets when chats are deleted. Amounts are estimated from returned usage; the official bill prevails.',uEmpty:'No usage recorded yet',uiScale:'UI scale',cont:'Continue',provider:'Provider',custom:'Custom',baseUrl:'Base URL',modelName:'Model',providerKey:'Provider key (blank = above)',storage:'Storage',storageText:'Text data',chatsUnit:' chats',storageImg:'Image cache',storageFiles:' images',clearImg:'Clear image cache',cleared:'Cleared',loadMore:'Load earlier messages',saveImg:'Save image',importTitle:'Imported chat',importZip:'That is a zip file. Unzip it and pick the json files inside.',importZipOld:'This browser cannot unzip. Please unzip and pick the JSON files.',importZipBad:'No chat_sessions JSON found in this zip',importZipAsk:'This zip has %s sessions, about %s MB unpacked. All of them will be imported and take the same amount of local space. Keep the screen on during import. Continue?',importZipBusy:'Importing %s / %s',importZipDone:'Imported %s, skipped or failed %s',pasteAdd:'Pasted %s image(s)',mmdFail:'Mermaid could not parse this diagram, showing the source',mmdRetry:'Render again',mmdDrawing:'Redrawing…',updLatest:'Already up to date',updFail:'Update check failed, check your network',updAsk:'New version %s found, current %s. Refresh now?',updRefreshing:'Updating…',importZipRest:', the rest skipped for lack of space',importDone:'Imported: ',importSkip:', skipped ',importHelp:'Supports this app backup JSON, or chat_sessions/*.json exported from DeepSeek (multi-select)',deleted:'Deleted',backup:'Export backup',restore:'Import backup',restoreAsk:'Importing replaces all chats and settings. Continue?',restored:'Restored',backupDone:'Backup exported',backupFail:'Invalid backup file',searchPh:'Search chats',noResult:'No matching chats',updating:'Clearing cache…',updatedTo:'Updated to ',unpin:'Unpin',lock:'Lock',unlock:'Unlock',delChat:'Delete chat',protectedHint:'Pinned or locked chats cannot be deleted',tagPin:'Pinned',tagLock:'Locked',ctx:'Context',sources:'Sources',memSaved:'Saved to memory: ',thinking:'Thinking…',thinkTitle:'Reasoning effort',thinkOff:'Off',thinkOffDesc:'Answer directly, fastest for chat and lookups',thinkLow:'Low',thinkLowDesc:'Light reasoning, cheapest',thinkHigh:'High',thinkHighDesc:'API default, enough for most questions',thinkMax:'Max',thinkMaxDesc:'Hard derivations, code, math. Slower but more complete',incogTitle:'Incognito',incogSub:'gone when closed',incogOn:'Incognito on. Nothing is kept after you leave.',incogExitAsk:'This chat will not be kept. Leave?',incogGone:'Incognito chat cleared',incogHint:'Not saved, not listed, and nothing new is written to memory. Your persona and saved memories are still used. Gone once you leave.',ovTook:'took ',ovCacheHit:'cached',ovSub:'%s characters; this generation is billed by tokens',ovStep1:'Reading the conversation',ovStep2:'Condensing the key points',ovStep3:'Typesetting',ovHintLoading:'Generating, please wait',ovHintReady:'Pick a format to save to your phone',ovEmpty:'Nothing generated, try again',ovFailed:'Generation failed, tap retry at the top right',ovNoMsgs:'This conversation is empty',ovMsgUnit:' messages',ovSysPrompt:'You are a senior technical meeting-minutes editor. Summarise only; never add facts, opinions or details absent from the conversation. Produce a finished English overview that can be filed as-is.\n\nFollow this structure exactly in Markdown:\n# Conversation overview: <topic, max 8 words>\n## 1. Background and goal\n## 2. Key conclusions\n## 3. Detailed points\n## 4. Numbers and definitions\n## 5. Next steps\n## 6. Notes\n\nRules:\n1. Each numbered section uses bullet or ordered lists. Omit a section entirely when it has no content; never write none or not applicable.\n2. Key conclusions: 3 to 6 one-sentence items, max 30 words each, state the conclusion only.\n3. Detailed points: 2 to 5 groups, each with a ### heading naming the topic, 2 to 5 bullets per group.\n4. Numbers and definitions: only figures, versions, parameters, commands and terms that actually appear; omit the section if none.\n5. Next steps: concrete actions starting with a verb; omit if none.\n6. Use statements throughout; never write the user said, the assistant replied, I or you.\n7. Do not restate the transcript and avoid filler such as in summary, overall, hope this helps.\n8. Keep proper nouns, identifiers and version numbers exactly as written.\n9. Total length 300 to 700 words; prefer brevity over padding.',ovUserPrompt:'Below is the full conversation (%s messages). Output the overview document only, starting with the level-1 heading, with no preamble, explanation or closing line.\n\n',ovEditBtn:'Edit',ovPreview:'Preview',chatsUnit:' chats',projects:'Projects',newProject:'New',projNew:'New project',projRename:'Rename project',projName:'Project name',projDesc:'Description (optional)',projSaved:'Project saved',projNeedName:'Give the project a name',projEmpty:'No projects yet. Create one to group related chats and share a project memory.',projUntitled:'Untitled project',projNoChats:'No chats in this project yet',projChatCreated:'New chat created in this project',projDelete:'Delete project',projDelAsk:'Delete this project? Its chats are kept and become ungrouped.',projDeleted:'Project deleted',projMemBtn:'Project memory',projMemDesc:'Saying remember... inside this project saves to its shared memory',projMemAuto:'Auto capture',projMemEmpty:'No project memory yet',projMenuAsk:'Project actions',branchTag:'Branch',branchMade:'Branched from this message',ovMenu:'Export overview',pdfModeLabel:'PDF handling',pdfModeAuto:'Auto',pdfModeUp:'Upload',pdfModeLocal:'Read locally',pdfModeHint:'Uploading keeps layout and images but is capped at 32768 input tokens; reading locally has no size limit but only sees the text layer.',enhanceMode:'Enhanced output',enhanceModeDesc:'Adds consistent Markdown, LaTeX and diagram formatting; off means the raw model style',enhanceOnTip:'Enhanced output on, applies to the next message',enhanceOffTip:'Off, back to the raw model style',nativeModeDesc:'Send your messages and settings (persona, memory, projects, roles), without this app\'s own system prompt',nativeOnTip:'Native mode on, applies from the next message',nativeOffTip:'Enhanced mode restored',nativeRoleTip:'Native mode is on, roles are ignored',roleTitle:'Role',roleNew:'New role',roleEdit:'Edit role',roleNone:'No role',roleNoneDesc:'Answer in the default style',roleEmpty:'No roles yet. Create one with the persona and rules you want, then use it in any chat.',roleNameLabel:'Name',roleNamePh:'e.g. Java interviewer',rolePromptLabel:'Prompt',rolePromptPh:'You are a big-tech interviewer. Ask one question at a time…',roleTip:'This text is added to the system prompt on every request, so longer prompts cost more.',roleNote:'A role applies to this chat only and can be changed any time.',roleSaved:'Role saved',roleOn:'Role on: ',roleOff:'Role off',roleNeedName:'Give the role a name',roleNeedPrompt:'Prompt cannot be empty',roleDelAsk:'Delete this role? Chats using it fall back to default.',thinkNote:'The API offers low, high and max only, defaulting to high. Higher effort costs more. Applies to the next message.',thought:'Thought',
+  loading:'Loading…',forceUpdate:'Reload latest version',forceAsk:'Clears the UI cache and reloads. dsh-go must be running or the page will fail. Chats and keys are kept.',optCamera:'Camera',optGallery:'Photos',optFile:'File',uploading:'Processing',uploadFail:'Upload failed',tooBig:'File is over 30MB',unsupported:'Unsupported format',waitUpload:'File is still processing',fileAsk:'Check this file',exportTitle:'Export this answer',exportTxt:'Plain text',exported:'Exported',exportShare:'Export',exportHint:'Markdown keeps formatting; plain text strips markers; PDF uses the system print dialog and pick Save as PDF.',pin:'Pin',usage:'Usage',uToday:'Today',uMonth:'Month',uTotal:'All time',uBal:'Balance',uExport:'Export CSV',usageNote:'The all-time total is kept on this device and never resets when chats are deleted. Amounts are estimated from returned usage; the official bill prevails.',uEmpty:'No usage recorded yet',uiScale:'UI scale',cont:'Continue',provider:'Provider',custom:'Custom',baseUrl:'Base URL',modelName:'Model',providerKey:'Provider key (blank = above)',storage:'Storage',storageText:'Text data',chatsUnit:' chats',storageImg:'Image cache',storageFiles:' images',clearImg:'Clear image cache',cleared:'Cleared',loadMore:'Load earlier messages',saveImg:'Save image',importTitle:'Imported chat',importZip:'That is a zip file. Unzip it and pick the json files inside.',importZipOld:'This browser cannot unzip. Please unzip and pick the JSON files.',importZipBad:'No chat_sessions JSON found in this zip',importZipAsk:'This zip has %s sessions, about %s MB unpacked. All of them will be imported and take the same amount of local space. Keep the screen on during import. Continue?',importZipBusy:'Importing %s / %s',importZipDone:'Imported %s, skipped or failed %s',pasteAdd:'Pasted %s image(s)',mmdFail:'Mermaid could not parse this diagram, showing the source',mmdRetry:'Render again',mmdDrawing:'Redrawing…',updLatest:'Already up to date',updFail:'Update check failed, check your network',updAsk:'New version %s found, current %s. Refresh now?',updRefreshing:'Updating…',importZipRest:', the rest skipped for lack of space',importDone:'Imported: ',importSkip:', skipped ',importHelp:'Supports this app backup JSON, or chat_sessions/*.json exported from DeepSeek (multi-select)',deleted:'Deleted',backup:'Export backup',restore:'Import backup',restoreAsk:'Importing replaces all chats and settings. Continue?',restored:'Restored',backupDone:'Backup exported',backupFail:'Invalid backup file',searchPh:'Search chats',noResult:'No matching chats',updating:'Clearing cache…',updatedTo:'Updated to ',unpin:'Unpin',lock:'Lock',unlock:'Unlock',delChat:'Delete chat',protectedHint:'Pinned or locked chats cannot be deleted',tagPin:'Pinned',tagLock:'Locked',ctx:'Context',sources:'Sources',memSaved:'Saved to memory: ',thinking:'Thinking…',thinkTitle:'Reasoning effort',thinkOff:'Off',thinkOffDesc:'Answer directly, fastest for chat and lookups',thinkLow:'Low',thinkLowDesc:'Light reasoning, cheapest',thinkHigh:'High',thinkHighDesc:'API default, enough for most questions',thinkMax:'Max',thinkMaxDesc:'Hard derivations, code, math. Slower but more complete',incogTitle:'Incognito',incogSub:'gone when closed',incogOn:'Incognito on. Nothing is kept after you leave.',incogExitAsk:'This chat will not be kept. Leave?',incogGone:'Incognito chat cleared',incogHint:'Not saved, not listed, and nothing new is written to memory. Your persona and saved memories are still used. Gone once you leave.',ovTook:'took ',ovCacheHit:'cached',ovSub:'%s characters; this generation is billed by tokens',ovStep1:'Reading the conversation',ovStep2:'Condensing the key points',ovStep3:'Typesetting',ovHintLoading:'Generating, please wait',ovHintReady:'Pick a format to save to your phone',ovEmpty:'Nothing generated, try again',ovFailed:'Generation failed, tap retry at the top right',ovNoMsgs:'This conversation is empty',ovMsgUnit:' messages',ovSysPrompt:'You are a senior technical meeting-minutes editor. Summarise only; never add facts, opinions or details absent from the conversation. Produce a finished English overview that can be filed as-is.\n\nFollow this structure exactly in Markdown:\n# Conversation overview: <topic, max 8 words>\n## 1. Background and goal\n## 2. Key conclusions\n## 3. Detailed points\n## 4. Numbers and definitions\n## 5. Next steps\n## 6. Notes\n\nRules:\n1. Each numbered section uses bullet or ordered lists. Omit a section entirely when it has no content; never write none or not applicable.\n2. Key conclusions: 3 to 6 one-sentence items, max 30 words each, state the conclusion only.\n3. Detailed points: 2 to 5 groups, each with a ### heading naming the topic, 2 to 5 bullets per group.\n4. Numbers and definitions: only figures, versions, parameters, commands and terms that actually appear; omit the section if none.\n5. Next steps: concrete actions starting with a verb; omit if none.\n6. Use statements throughout; never write the user said, the assistant replied, I or you.\n7. Do not restate the transcript and avoid filler such as in summary, overall, hope this helps.\n8. Keep proper nouns, identifiers and version numbers exactly as written.\n9. Total length 300 to 700 words; prefer brevity over padding.',ovUserPrompt:'Below is the full conversation (%s messages). Output the overview document only, starting with the level-1 heading, with no preamble, explanation or closing line.\n\n',ovEditBtn:'Edit',ovPreview:'Preview',chatsUnit:' chats',projects:'Projects',newProject:'New',projNew:'New project',projRename:'Rename project',projName:'Project name',projDesc:'Description (optional)',projSaved:'Project saved',projNeedName:'Give the project a name',projEmpty:'No projects yet. Create one to group related chats and share a project memory.',projUntitled:'Untitled project',projNoChats:'No chats in this project yet',projChatCreated:'New chat created in this project',projDelete:'Delete project',projDelAsk:'Delete this project? Its chats are kept and become ungrouped.',projDeleted:'Project deleted',projMemBtn:'Project memory',projMemDesc:'Saying remember... inside this project saves to its shared memory',projMemAuto:'Auto capture',projMemEmpty:'No project memory yet',projMenuAsk:'Project actions',branchTag:'Branch',branchMade:'Branched from this message',ovMenu:'Export overview',pdfModeLabel:'PDF handling',pdfModeAuto:'Auto',pdfModeUp:'Upload',pdfModeLocal:'Read locally',pdfModeHint:'Uploading keeps layout and images but is capped at 32768 input tokens; reading locally has no size limit but only sees the text layer.',smartMode:'Smart extras',smartModeDesc:'Auto-generate the chat title and three follow-up questions under each answer',smartOnTip:'Smart extras on',smartOffTip:'Smart extras off',enhanceMode:'Enhanced output',enhanceModeDesc:'Adds consistent Markdown, LaTeX and diagram formatting; off means the raw model style',enhanceOnTip:'Enhanced output on, applies to the next message',enhanceOffTip:'Off, back to the raw model style',nativeModeDesc:'Send your messages and settings (persona, memory, projects, roles), without this app\'s own system prompt',nativeOnTip:'Native mode on, applies from the next message',nativeOffTip:'Enhanced mode restored',nativeRoleTip:'Native mode is on, roles are ignored',roleTitle:'Role',roleNew:'New role',roleEdit:'Edit role',roleNone:'No role',roleNoneDesc:'Answer in the default style',roleEmpty:'No roles yet. Create one with the persona and rules you want, then use it in any chat.',roleNameLabel:'Name',roleNamePh:'e.g. Java interviewer',rolePromptLabel:'Prompt',rolePromptPh:'You are a big-tech interviewer. Ask one question at a time…',roleTip:'This text is added to the system prompt on every request, so longer prompts cost more.',roleNote:'A role applies to this chat only and can be changed any time.',roleSaved:'Role saved',roleOn:'Role on: ',roleOff:'Role off',roleNeedName:'Give the role a name',roleNeedPrompt:'Prompt cannot be empty',roleDelAsk:'Delete this role? Chats using it fall back to default.',thinkNote:'The API offers low, high and max only, defaulting to high. Higher effort costs more. Applies to the next message.',thought:'Thought',
   searchNow:'Search: ',openNow:'Open: ',findNow:'Find: ',readNow:'Read: ',toolNow:'Web tools…',
   stopped:'(stopped)',netErr:'Network error, please retry',reqFail:'Request failed (',keyBad:'Invalid or expired API key',noBalance:'Insufficient balance',
   tooOften:'Too many requests, try again later',genFail:'Generation failed',
@@ -1111,7 +1137,7 @@ en:{
   selectedN:'',saved:'Saved',cleared:'Cleared',pasted:'Pasted',clipEmpty:'Clipboard is empty',clipFail:'Cannot read clipboard, type it manually',
   copied:'Copied',copiedAll:'Copied',copiedMd:'Markdown copied',memDup:'Already saved',memOn:'Auto-detect on',memOff:'Auto-detect off',
   memDone:'Saved to memory: ',persSaved:'Persona saved',switched:'Switched to ',imgOnly:'Image',imgFlash:'Images use V4.1 Flash',
-  pdfSplit:'Split into %s parts by page, reading each then answering',pdfTextDone:'Read %s pages, %s characters; will summarise in parts',docxTextDone:'Read %s characters from the document; will summarise in parts',pdfChunkReading:'Reading part %s of %s: %s',splitUploadFail:'%s parts failed to upload',splitUploadReason:'remove them with × and pick the file again',uploadFailedRetry:'An attachment failed to upload, remove it and retry',attachTooBig:'File too large to upload, split it and try again',attachTooBigSize:'File is %s MB, over the size limit; split it and try again',attachTooLong:'About %s thousand characters (%s tokens), over the 32k per-request limit; split it or export a smaller file',maxFiles:'Up to 50 attachments per message',batchNoFiles:'No attachments in this message',batchReading:'Reading %s of %s: %s',batchEmpty:'No content extracted from the attachments',batchMerging:'Merging summaries %s / %s',docProcessing:'Processing the document…',docReady:'Document ready, ask your question',batchFail:'Batch reading failed: ',maxImg:'Attachment limit reached',imgFail:'Could not read this image',storageFull:'Storage full, oldest images were removed',searchBill:'Search runs on DeepSeek servers, billed by tokens',
+  pdfSplit:'Split into %s parts by page, reading each then answering',pdfTextDone:'Read %s pages, %s characters; will summarise in parts',docxTextDone:'Read %s characters from the document; will summarise in parts',pdfChunkReading:'Reading part %s of %s: %s',splitUploadFail:'%s parts failed to upload',splitUploadReason:'remove them with × and pick the file again',uploadFailedRetry:'An attachment failed to upload, remove it and retry',attachTooBig:'File too large to upload, split it and try again',attachTooBigSize:'File is %s MB, over the size limit; split it and try again',attachTooLong:'About %s thousand characters (%s tokens), over the 32k per-request limit; split it or export a smaller file',maxFiles:'Up to 50 attachments per message',batchNoFiles:'No attachments in this message',batchReading:'Reading %s of %s: %s',batchEmpty:'No content extracted from the attachments',batchMerging:'Merging summaries %s / %s',docProcessing:'Processing the document…',docReady:'Document ready, ask your question',compacting:'Context near its limit, compacting earlier turns…',compacted:'Earlier context compacted; keep going',batchFail:'Batch reading failed: ',maxImg:'Attachment limit reached',imgFail:'Could not read this image',storageFull:'Storage full, oldest images were removed',searchBill:'Search runs on DeepSeek servers, billed by tokens',
   openInBrowser:'Link copied, open it in Chrome',installTip:'Use the browser menu → Add to Home screen',newTitle:'New chat',imgAsk:'Look at this image',
   on:'On · ',onSet:'On · set',onUnset:'On · empty',off:'Off',count:'',sec:'s)',
   modelFlash:'Default: fast, cheap, supports images',modelPro:'Stronger reasoning, slower and pricier',
@@ -1162,7 +1188,7 @@ function calcCost(model,u){
 }
 function fmtTok(v){v=v||0;return v>=10000?(v/1000).toFixed(1)+'k':String(v)}
 function fmtMoney(v){if(!v)return '¥0';return '¥'+(v<0.01?v.toFixed(4):v.toFixed(3))}
-const DEF={roles:[],ledger:null,settings:{apiKey:'',theme:'auto',think:false,thinkLevel:'high',search:false,model:'deepseek-flash',memoryOn:true,personalOn:true,autoMem:true,native:true,enhance:false,pdfMode:'local',lang:'zh',fsMsg:13.5,fsCode:12.5,uiScale:1,codeFont:'system',perf:true,name:'',onboarded:false},convs:[],current:null,memories:[],personal:'',projects:[]};
+const DEF={roles:[],ledger:null,settings:{apiKey:'',theme:'auto',accent:'native',think:false,thinkLevel:'high',search:false,model:'deepseek-flash',memoryOn:true,personalOn:true,autoMem:true,native:true,enhance:false,smart:true,pdfMode:'local',lang:'zh',fsMsg:13.5,fsCode:12.5,uiScale:1,codeFont:'system',perf:true,name:'',onboarded:false},convs:[],current:null,memories:[],personal:'',projects:[]};
 let S=load();
 let streamAbort=null,streaming=false,pending=[],pendingFiles=[],selectMode=false,selected=new Set();
 function load(){
@@ -1275,6 +1301,7 @@ async function bootData(){
     }
   }catch(e){}
   if(!S.convs.some(c=>c.id===S.current))S.current=S.convs[0]?S.convs[0].id:null;
+  try{applyTheme()}catch(e){}
 }
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 let INC=null,incogPrev=null;
@@ -1349,12 +1376,65 @@ function applyFonts(){
   document.documentElement.style.setProperty('--fs-msg',m+'px');
   document.documentElement.style.setProperty('--fs-code',c+'px');
 }
+const ACCENTS={
+  native:['#4d6bfe','#7a92ff'],
+  ink:['#1d1d1f','#0b0b0c'],
+  red:['#e5484d','#ff6b70'],
+  orange:['#e8730c','#ff8c2e'],
+  yellow:['#d4a106','#e8b722'],
+  green:['#2f9e57','#3fbd6b'],
+  blue:['#2f6fed','#5b8cff'],
+  indigo:['#4b5bd8','#7080f0'],
+  violet:['#8b5cf6','#a78bfa']
+};
+function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mix(a,b,t){const A=hex2rgb(a),B=hex2rgb(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+function applyAccent(){
+  const k=S.settings.accent||'blue';
+  const pair=ACCENTS[k]||ACCENTS.blue;
+  const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  const ac=pair[dark?1:0];
+  const root=document.documentElement.style;
+  root.setProperty('--accent',ac);
+  root.setProperty('--accent-ink',dark?'#0b0b0c':'#ffffff');
+  if(k==='native'&&dark){
+    ['--bg','--bubble','--panel-solid','--panel-2','--inputbg','--soft','--line'].forEach(v=>root.removeProperty(v));
+    root.setProperty('--accent','#7a92ff');
+    root.setProperty('--accent-ink','#0b0b0c');
+  }else if(k==='native'){
+    root.setProperty('--bg','#ffffff');
+    root.setProperty('--bubble','#e9efff');
+    root.setProperty('--panel-solid','#ffffff');
+    root.setProperty('--panel-2','#ffffff');
+    root.setProperty('--inputbg','#ffffff');
+    root.setProperty('--soft','rgba(77,107,254,0.06)');
+    root.setProperty('--line','rgba(0,0,0,0.09)');
+    root.setProperty('--accent','#4d6bfe');
+    root.setProperty('--accent-ink','#ffffff');
+  }else if(k==='ink'){
+    ['--bg','--bubble','--panel-solid','--panel-2','--inputbg','--soft','--line'].forEach(v=>root.removeProperty(v));
+  }else{
+    const bgBase=dark?'#0b0b0c':'#f5f5f7';
+    const bubBase=dark?'#262628':'#ececee';
+    const panelBase=dark?'#1a1a1d':'#fbfbfc';
+    const inputBase=dark?'#1d1d20':'#ffffff';
+    root.setProperty('--bg',mix(bgBase,ac,dark?0.16:0.07));
+    root.setProperty('--bubble',mix(bubBase,ac,dark?0.22:0.16));
+    root.setProperty('--panel-solid',mix(panelBase,ac,dark?0.10:0.04));
+    root.setProperty('--panel-2',mix(panelBase,ac,dark?0.12:0.05));
+    root.setProperty('--inputbg',mix(inputBase,ac,dark?0.10:0.04));
+    root.setProperty('--soft',dark?`rgba(${hex2rgb(ac).join(',')},0.10)`:`rgba(${hex2rgb(ac).join(',')},0.06)`);
+    root.setProperty('--line',dark?`rgba(${hex2rgb(ac).join(',')},0.20)`:`rgba(${hex2rgb(ac).join(',')},0.16)`);
+  }
+  document.querySelectorAll('#accentPick button').forEach(b=>b.classList.toggle('on',b.dataset.c===k));
+}
 function applyTheme(){
   const th=S.settings.theme;
   const dark=th==='dark'||(th==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.theme=dark?'dark':'light';
   document.querySelector('meta[name=theme-color]').setAttribute('content',dark?'#191a1c':'#ffffff');
   const b=$('#btnTheme');if(b)b.textContent=th==='auto'?t_('themeAuto'):(th==='dark'?t_('themeDark'):t_('themeLight'));
+  applyAccent();
 }
 function groupOf(ts){const n=new Date();const day=864e5;const t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();if(ts>=t0)return t('gToday');if(ts>=t0-day)return t('gYesterday');if(ts>=t0-7*day)return t('gWeek');return t('gEarlier')}
 
@@ -1594,6 +1674,7 @@ function md(src){
   s=s.replace(/\$(?![\s$])([^\n$]+?)(?<![\s\\])\$/g,(m,t)=>pushMath(t,false));
   s=wrapTexMacro(s,'ce',pushMath);
   s=wrapTexMacro(s,'pu',pushMath);
+  s=s.replace(/\\+\$/g,'$');
   s=esc(s);
   s=s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(m,alt,u)=>{const url=safeUrl(u);return url?'<figure class="imgfig"><img src="'+esc(url)+'" alt="'+esc(alt)+'" loading="lazy"></figure>':m});
   s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
@@ -1646,7 +1727,7 @@ function md(src){
       }).join('\n');
       return '<div class="codeblock"><div class="codehead"><span>diff</span><button class="copybtn" data-i="'+i+'">'+esc(copyLabel())+'</button></div><pre class="diffpre"><code>'+body+'</code></pre></div>';
     }
-    return '<div class="codeblock"><div class="codehead"><span>'+esc(c.lang)+'</span><button class="copybtn" data-i="'+i+'">'+esc(copyLabel())+'</button></div><pre><code>'+highlight(c.code)+'</code></pre></div>'});
+    return '<div class="codeblock"><div class="codehead"><span class="codelang">'+esc(langName(c.lang))+'</span><div class="ctools"><button class="wrapbtn">'+esc(t('wrapCode'))+'</button><button class="copybtn" data-i="'+i+'">'+esc(copyLabel())+'</button></div></div><pre><code>'+highlight(c.code)+'</code></pre></div>'});
   html=html.replace(/\u0000M(\d+)\u0000/g,(m,i)=>{const x=maths[+i];return '<span class="math'+(x.disp?' disp':'')+'">'+renderMath(x.tex,x.disp)+'</span>'});
   return {html,codes};
 }
@@ -1673,31 +1754,43 @@ function plainText(src){
   return s.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
 }
 const KW=new Set('abstract,async,await,break,case,catch,class,const,continue,def,default,delete,do,else,enum,export,extends,false,finally,fn,for,from,function,if,implements,import,in,instanceof,interface,let,new,null,of,or,and,not,package,pass,private,protected,public,raise,return,self,static,struct,super,switch,this,throw,true,try,type,typeof,val,var,void,while,with,yield,print,println,echo,then,fi,elif,esac'.split(','));
-const TYPES=new Set('String,Object,Integer,List,Map,Set,Array,Promise,Exception,Thread,Runnable,Boolean,Double,Float,Long,Byte,Short,Character,int,char,double,float,long,boolean,void'.split(','));
+const TYPES=new Set('String,Object,Integer,Long,Double,Float,Boolean,Byte,Short,Character,List,Map,Set,Queue,Deque,ArrayList,LinkedList,HashMap,TreeMap,HashSet,Optional,Stream,CompletableFuture,Promise,Array,Exception,RuntimeException,Thread,Runnable,Class,Enum,Record,int,char,double,float,long,boolean,byte,short,void,str,list,dict,set,tuple,bytes,float,None,Any,Optional'.split(','));
+const BUILTINS=new Set('print,println,printf,len,range,str,int,float,list,dict,set,tuple,open,enumerate,zip,map,filter,sum,min,max,abs,round,sorted,reversed,isinstance,type,super,this,self,new,console,log,window,Math,System,String,sys,os,json,time,Date,Promise,async,await'.split(','));
 const hlCache=new Map();
 function highlight(code){
   const src0=String(code||'');
   if(hlCache.has(src0))return hlCache.get(src0);
   const src=String(code||'');
-  const re=/(\/\*[\s\S]*?\*\/|\/\/[^\n]*|#[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(0x[0-9a-fA-F]+|\d+(?:\.\d+)?)\b|([A-Za-z_$][\w$]*)/g;
+  const re=/(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(0x[0-9a-fA-F]+|\d+(?:\.\d+)?)\b|(@[A-Za-z_]\w*)|\b([A-Za-z_$][\w$]*)\b/g;
   let out='',last=0,m;
   while((m=re.exec(src))){
     out+=esc(src.slice(last,m.index));
     if(m[1])out+='<span class="tk-c">'+esc(m[1])+'</span>';
     else if(m[2])out+='<span class="tk-s">'+esc(m[2])+'</span>';
     else if(m[3])out+='<span class="tk-n">'+esc(m[3])+'</span>';
+    else if(m[4])out+='<span class="tk-a">'+esc(m[4])+'</span>';
     else{
-      const w=m[4];
-      out+=KW.has(w)?('<span class="tk-k">'+esc(w)+'</span>'):(TYPES.has(w)?('<span class="tk-f">'+esc(w)+'</span>'):esc(w));
+      const w=m[5];
+      const rest=src.slice(re.lastIndex);
+      const isCall=/^\s*\(/.test(rest);
+      if(KW.has(w))out+='<span class="tk-k">'+esc(w)+'</span>';
+      else if(TYPES.has(w)||/^[A-Z][A-Za-z0-9_]*$/.test(w))out+='<span class="tk-t">'+esc(w)+'</span>';
+      else if(isCall||BUILTINS.has(w))out+='<span class="tk-f">'+esc(w)+'</span>';
+      else out+=esc(w);
     }
     last=re.lastIndex;
   }
   const res=out+esc(src.slice(last));
-  if(hlCache.size>80)hlCache.clear();
+  if(hlCache.size>120)hlCache.clear();
   hlCache.set(src0,res);
   return res;
 }
-function bindCopy(root,codes){root.querySelectorAll('.copybtn').forEach(b=>{b.onclick=()=>{copyText(codes[+b.dataset.i].code);b.textContent='已复制';setTimeout(()=>b.textContent='复制',1200)}})}
+const LANG_NAME={js:'JavaScript',javascript:'JavaScript',ts:'TypeScript',typescript:'TypeScript',py:'Python',python:'Python',java:'Java',c:'C',cpp:'C++','c++':'C++',cs:'C#',go:'Go',rs:'Rust',rust:'Rust',sh:'Shell',bash:'Shell',zsh:'Shell',sql:'SQL',json:'JSON',yaml:'YAML',yml:'YAML',html:'HTML',css:'CSS',xml:'XML',md:'Markdown',markdown:'Markdown',kt:'Kotlin',kotlin:'Kotlin',swift:'Swift',php:'PHP',rb:'Ruby',ruby:'Ruby',dart:'Dart',vue:'Vue',diff:'Diff',text:'Text',plaintext:'Text'};
+function langName(l){const k=String(l||'text').toLowerCase();return LANG_NAME[k]||k.toUpperCase()}
+function bindCopy(root,codes){
+  root.querySelectorAll('.copybtn').forEach(b=>{b.onclick=()=>{copyText(codes[+b.dataset.i].code);b.textContent='已复制';setTimeout(()=>b.textContent=t('copy'),1200)}});
+  root.querySelectorAll('.wrapbtn').forEach(b=>{b.onclick=()=>{const bl=b.closest('.codeblock');if(!bl)return;bl.classList.toggle('wrap');b.textContent=bl.classList.contains('wrap')?t('nowrapCode'):t('wrapCode')}});
+}
 function copyText(t){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).catch(()=>fallbackCopy(t))}else fallbackCopy(t)}
 function fallbackCopy(t){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove()}
 
@@ -1711,20 +1804,31 @@ function renderModules(){
   $('#modMemory').classList.toggle('off',!S.settings.memoryOn);
   $('#modPersonal').classList.toggle('off',!S.settings.personalOn);
 }
+function ctxEstimate(c){
+  if(!c||!c.msgs)return 0;
+  let chars=(c.summary||'').length,imgs=0,files=0;
+  for(const m of c.msgs){
+    if(c.sumFrom&&m.ts&&m.ts<=c.sumFrom)continue;
+    chars+=(m.content||'').length+(m.reasoning||'').length;
+    if(m.images&&m.images.length)imgs+=m.images.length;
+    if(m.files&&m.files.length)files+=m.files.length;
+  }
+  const sysChars=(S.settings.personalOn?(S.personal||'').length:0)+(S.settings.memoryOn?(S.memories||[]).join('').length:0)+200;
+  return Math.round((chars+sysChars)/1.8)+imgs*1024+files*6000+40;
+}
 function renderTotal(){
   const c=cur();const el=$('#usageBar'),tx=$('#usageText'),fill=$('#ctxFill');
   if(!el||!tx||!fill)return;
   if(!c||!c.msgs){el.classList.remove('show');tx.textContent='';fill.style.width='0';return}
-  let sum=0,cost=0,ctx=0;
+  let sum=0,cost=0;
   for(const m of c.msgs){
-    if(m.usage){
-      sum+=(m.usage.total_tokens||0);cost+=m.cost||0;
-      ctx=(m.usage.prompt_tokens||0)+(m.usage.completion_tokens||0);
-    }
+    if(m.usage){sum+=(m.usage.total_tokens||0);cost+=m.cost||0}
   }
+  const ctx=ctxEstimate(c);
   if(!sum){el.classList.remove('show');tx.textContent='';fill.style.width='0';return}
   const LIMIT=1000000,pct=Math.min(100,ctx/LIMIT*100);
-  tx.textContent=fmtTok(sum)+' tokens · '+fmtMoney(cost)+' · '+t_('ctx')+' '+fmtTok(ctx)+'/1M ('+pct.toFixed(1)+'%)';
+  const en=S.settings.lang==='en';
+  tx.textContent=(en?'total ':'累计 ')+fmtTok(sum)+' tokens · '+fmtMoney(cost)+' · '+(en?'context now ':'当前上下文 ')+fmtTok(ctx)+'/1M ('+pct.toFixed(1)+'%)';
   fill.style.width=pct+'%';
   el.classList.add('show');
 }
@@ -2546,23 +2650,44 @@ function exportText(){
   saveBlob(exportName(exportMsg)+'.txt',out,'text/plain;charset=utf-8');
   closeAll();if(!nativeBridge())toast(t('exported'));
 }
+function pdfFileName(title){
+  const base=String(title||'').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,40);
+  return base||'轻言导出';
+}
 function exportPdf(){
   if(!exportMsg)return;
   const m=exportMsg;closeAll();
   const root=document.createElement('div');root.id='printRoot';
-  const docTitle=((cur()&&cur().title)||t('exportTitle')||'导出').trim();
-  const body=(m.content||'').replace(/^\s*#{1,3}\s+[^\n]*\n+/,'');
+  const src=String(m.content||'');
+  const hm=src.match(/^\s*#{1,6}\s+([^\n]+)/);
+  let ansTitle=hm?hm[1]:'';
+  if(!ansTitle){
+    const line=src.split('\n').map(x=>x.trim()).find(x=>x&&!/^[|>\-*]/.test(x))||'';
+    ansTitle=line.replace(/[*_`#]+/g,'').trim();
+  }
+  ansTitle=ansTitle.slice(0,40);
+  const convTitle=((cur()&&cur().title)||t('exportTitle')||'导出').trim();
+  const docTitle=ansTitle||convTitle;
+  const body=src.replace(/^\s*#{1,3}\s+[^\n]*\n+/,'');
   try{root.innerHTML=buildPaged(docTitle,'',md(body).html)}
   catch(e){root.innerHTML='<pre>'+esc(m.content||'')+'</pre>'}
   document.body.appendChild(root);
   const cleanup=()=>{try{root.remove()}catch(e){}};
+  const fname=pdfFileName(docTitle);
   if(nativeBridge()){
-    setTimeout(()=>{try{AndroidSaver.printPage()}catch(e){}},400);
+    setTimeout(()=>{
+      try{
+        if(typeof AndroidSaver.printPageWithName==='function')AndroidSaver.printPageWithName(fname);
+        else AndroidSaver.printPage();
+      }catch(e){try{AndroidSaver.printPage()}catch(e2){}}
+    },400);
     setTimeout(cleanup,12000);
     return;
   }
-  window.addEventListener('afterprint',cleanup,{once:true});
-  setTimeout(()=>{try{window.print()}catch(e){};setTimeout(cleanup,10000)},80);
+  const oldTitle=document.title;
+  document.title=fname;
+  window.addEventListener('afterprint',()=>{document.title=oldTitle;cleanup()},{once:true});
+  setTimeout(()=>{try{window.print()}catch(e){};setTimeout(()=>{document.title=oldTitle;cleanup()},10000)},80);
 }
 function openMemory(){
   $('#memOn').checked=!!S.settings.memoryOn;
@@ -2821,7 +2946,7 @@ function paintStreamBody(body,m){
     if(!block){
       tail.innerHTML='<div class="codeblock"><div class="codehead"><span></span></div><pre><code></code></pre></div>';
       block=tail.querySelector('.codeblock');
-      block.querySelector('.codehead span').textContent=parts.code.lang||'text';
+      block.querySelector('.codehead span').textContent=langName(parts.code.lang);
     }
     block.querySelector('pre code').textContent=parts.code.text;
   }else{
@@ -3039,6 +3164,11 @@ function paintAssistant(b,m,streamingNow){
     }
     b.appendChild(act);
   }
+  if(m.suggest&&m.suggest.length){
+    const wrap=document.createElement('div');wrap.className='sugg';
+    m.suggest.forEach(q=>{const bt=document.createElement('button');bt.className='sugchip';bt.textContent=q;bt.onclick=()=>{const ta=$('#input');if(ta){ta.value=q;ta.focus();ta.dispatchEvent(new Event('input'))}};wrap.appendChild(bt)});
+    b.appendChild(wrap);
+  }
   if(m.usage){
     const u=m.usage,hit=u.prompt_cache_hit_tokens||0,rt=(u.completion_tokens_details&&u.completion_tokens_details.reasoning_tokens)||0;
     const meta=document.createElement('div');meta.className='meta';
@@ -3150,12 +3280,61 @@ function estimateAttach(){
   return {tokens:tokens,bytes:bytes,files:files,imgs:imgs};
 }
 
+
+const CTX_LIMIT=1000000, CTX_TRIGGER=700000;
+async function maybeCompact(c){
+  if(!c||INC)return;
+  if(ctxEstimate(c)<CTX_TRIGGER)return;
+  const live=(c.msgs||[]).filter(m=>m.role==='user'||m.role==='assistant').filter(m=>!(c.sumFrom&&m.ts&&m.ts<=c.sumFrom));
+  if(live.length<24)return;
+  const old=live.slice(0,-12), keep=live.slice(-12);
+  if(!old.length)return;
+  toast(t('compacting'),12000);
+  const chunks=[];let buf='';
+  for(const m of old){
+    const line=(m.role==='user'?'用户：':'助手：')+(m.content||'')+'\n\n';
+    if((buf+line).length>120000&&buf){chunks.push(buf);buf=''}
+    buf+=line;
+  }
+  if(buf)chunks.push(buf);
+  const notes=[];
+  for(let i=0;i<chunks.length;i++){
+    try{
+      const r=await apiOnce({model:'deepseek-flash',stream:false,max_tokens:1500,thinking:{type:'disabled'},
+        messages:[{role:'user',content:'请把下面这段对话压缩成一份可长期沿用的摘要，供后续对话直接使用。\n\n'+'输出结构（没有内容的条目直接省略，不要写「无」）：\n'+'1. 用户目标与背景\n'+'2. 已确认的事实与决定（含被否定的方案及原因）\n'+'3. 关键参数、版本、命令、标识符（只列清单，原样保留，不翻译）\n'+'4. 已给出的结论与建议（按主题分组，每条一句）\n'+'5. 未完成事项与下一步\n'+'6. 用户的偏好与禁忌\n\n'+'规则：\n'+'- 只写对话里出现过的信息，不推断、不补充、不评价。\n'+'- 数字、版本号、类名、参数、文件名保持原样。\n'+'- 同一信息只出现一次，参数只在第 3 节列出，第 4 节不要重复。\n'+'- 不出现「用户说」「助手回答」「总之」「综上」这类词。\n'+'- 全篇不超过 900 字。\n\n'+chunks[i]}]});
+      const txt=((r.choices&&r.choices[0]&&r.choices[0].message&&r.choices[0].message.content)||'').trim();
+      if(txt)notes.push(txt);
+    }catch(e){}
+  }
+  if(!notes.length)return;
+  let summary=notes.join('\n\n');
+  if(notes.length>4){
+    const groups=[];
+    for(let i=0;i<notes.length;i+=4)groups.push(notes.slice(i,i+4));
+    const merged=[];
+    for(const g of groups){
+      try{
+        const r=await apiOnce({model:'deepseek-flash',stream:false,max_tokens:1500,thinking:{type:'disabled'},
+          messages:[{role:'user',content:'下面是同一段对话的分段摘要。请合并成一份摘要，保留六节结构（用户目标、已确认事实与决定、关键参数、结论与建议、未完成事项、偏好与禁忌）。\n'+'要求：去重；同一信息只出现一次；参数与否定项一条都不能丢；不新增内容；不超过 1200 字。\n\n'+g.join('\n\n')}]});
+        const txt=((r.choices&&r.choices[0]&&r.choices[0].message&&r.choices[0].message.content)||'').trim();
+        if(txt)merged.push(txt);
+      }catch(e){merged.push(g.join('\n\n'))}
+    }
+    if(merged.length)summary=merged.join('\n\n');
+  }
+  c.summary=(c.summary?c.summary+'\n\n':'')+summary;
+  c.sumFrom=keep[0].ts||Date.now()-1;
+  save(true);
+  toast(t('compacted'),3000);
+}
+
 async function send(){
   if(streaming)return;
   if(pendingFiles.some(f=>f.uploading)){toast(t('waitUpload'));return}
   if(pendingFiles.some(f=>f.failed)){toast(t('uploadFailedRetry'));return}
   const ta=$('#input');const text=ta.value.trim();
   if(!text&&!pending.length&&!pendingFiles.length)return;
+  try{await maybeCompact(cur())}catch(e){}
   const est=estimateAttach();
   if((est.files+est.imgs)>0&&(est.tokens>80000||est.imgs>50)){
     const cost=calcCost(S.settings.model||'deepseek-flash',{prompt_tokens:est.tokens,completion_tokens:2000});
@@ -3279,13 +3458,11 @@ const ENH_EN='You are DeepSeek, an AI assistant created by DeepSeek. Be accurate
 async function buildMessages(c){
   const en=S.settings.lang==='en';
   const ENH=!!S.settings.enhance;
-  let sys='';
-  if(ENH){
-    sys = en?ENH_EN:ENH_ZH;
-    if(S.settings.search)sys+=webRules(en);
-  }else if(S.settings.search){
-    sys=webRules(en);
-  }
+  const timeLine=en
+    ? 'The current date and time: '+nowText()+'. Use it when the user asks about the date, weekday or time.'
+    : '当前日期与时间：'+nowText()+'。用户问日期、星期或时间时以此为准。';
+  let sys=ENH?(en?ENH_EN:ENH_ZH):timeLine;
+  if(S.settings.search)sys+=webRules(en);
   const rblock=roleBlock(c);
   if(rblock)sys+=rblock;
   if(S.settings.personalOn&&S.personal.trim()){
@@ -3314,9 +3491,10 @@ async function buildMessages(c){
       sys+=pb;
     }
   }
+  if(c.summary)sys+=en?('\n\n[Summary of earlier conversation — keep its facts]\n'+c.summary):('\n\n【更早对话的摘要，保留其中的事实与结论】\n'+c.summary);
   const out=[];
   if(sys)out.push({role:'system',content:sys});
-  const hist=c.msgs.filter(m=>m.role==='user'|| (m.role==='assistant'&&(m.content||m.reasoning))).slice(-30);
+  const hist=c.msgs.filter(m=>m.role==='user'|| (m.role==='assistant'&&(m.content||m.reasoning))).filter(m=>!(c.sumFrom&&m.ts&&m.ts<=c.sumFrom));
   for(const m of hist){
     if(m.role==='user'){
       if((m.images&&m.images.length)||(m.files&&m.files.length)){
@@ -3341,7 +3519,7 @@ async function buildMessages(c){
   const clean=sanitizeMsgs(out);
   let last=-1;
   for(let k=clean.length-1;k>=0;k--){if(clean[k].role==='user'){last=k;break}}
-  if(last>=0&&ENH)clean.splice(last,0,latestReminder());
+  
   return clean;
 }
 function sanitizeMsgs(list){
@@ -3385,6 +3563,34 @@ function toolLabel(call){
   return t('toolNow')
 }
 function shortUrl(u){try{const x=new URL(u);return x.hostname+(x.pathname.length>1?x.pathname.slice(0,24):'')}catch(e){return String(u).slice(0,40)}}
+
+async function autoTitleIfNeeded(c){
+  if(!c||!S.settings.smart||INC)return;
+  const users=(c.msgs||[]).filter(m=>m.role==='user');
+  if(users.length!==1)return;
+  if(c.titleAuto)return;
+  const first=users[0].content||'';
+  if((c.title||'')!==first.slice(0,20)&&!c.titleDefault)return;
+  try{
+    const r=await apiOnce({model:'deepseek-flash',stream:false,max_tokens:200,thinking:{type:'disabled'},
+      messages:[{role:'user',content:'为下面这段对话起一个中文标题，不超过 12 个字，不要引号，不要句号，只输出标题本身。\n\n用户：'+first.slice(0,200)+'\n助手：'+String((c.msgs.find(m=>m.role==='assistant')||{}).content||'').slice(0,200)}]});
+    const t=((r.choices&&r.choices[0]&&r.choices[0].message&&r.choices[0].message.content)||'').trim().replace(/["“”']/g,'').slice(0,20);
+    if(t){c.title=t;c.titleAuto=true;save(true);renderTitle();renderList()}
+  }catch(e){}
+}
+async function genFollowups(c,am){
+  if(!c||!S.settings.smart||INC)return;
+  if(!am||!am.content||am.suggest&&am.suggest.length)return;
+  const lastUser=lastUserText(c);
+  try{
+    const r=await apiOnce({model:'deepseek-flash',stream:false,max_tokens:400,thinking:{type:'disabled'},
+      messages:[{role:'user',content:'下面是一轮对话。请给出 3 个用户可能继续追问的简短问题，每个不超过 18 字，一行一个，不要编号、不要标点结尾。\n\n用户：'+String(lastUser).slice(0,300)+'\n助手：'+String(am.content).slice(0,600)}]});
+    const txt=((r.choices&&r.choices[0]&&r.choices[0].message&&r.choices[0].message.content)||'').trim();
+    const list=txt.split(/\r?\n|\\n/).map(x=>x.replace(/^[\d.、\-\s]+/,'').trim()).filter(Boolean).slice(0,3);
+    if(list.length){am.suggest=list;save(true);renderMsgs();scrollBottom(false)}
+  }catch(e){}
+}
+
 async function run(c,am,bubble){
   try{
     const lu=[...(c.msgs||[])].reverse().find(m=>m.role==='user');
@@ -3498,6 +3704,7 @@ async function run(c,am,bubble){
     }
     am.ts=Date.now();c.updatedAt=Date.now();save(true);
     finished=true;
+    try{autoTitleIfNeeded(c);genFollowups(c,am)}catch(e){}
     try{paintAssistant(bubble,am,false);renderTotal();scrollBottom(false)}
     catch(err){
       console.error('final paint',err);
@@ -3785,7 +3992,7 @@ function renderInstallGuide(){
 }
 function openSettings(){
   $('#inKey').value=S.settings.apiKey;
-  updateStorage();$('#inName').value=S.settings.name||'';renderInstallGuide();$('#enhanceOn').checked=!!S.settings.enhance;$('#sheet').classList.add('show');$('#mask').classList.add('show')}
+  updateStorage();$('#inName').value=S.settings.name||'';renderInstallGuide();$('#enhanceOn').checked=!!S.settings.enhance;$('#smartOn').checked=S.settings.smart!==false;$('#sheet').classList.add('show');$('#mask').classList.add('show')}
 function openModels(){
   const box=$('#modelList');box.innerHTML='';
   for(const m of MODELS){
@@ -4057,6 +4264,7 @@ $('#restoreFile').onchange=async e=>{
   save(true);renderAll();closeAll();
   toast(t('importDone')+added+t('importSkip')+(skipped+failed),3500);
 };
+$('#smartOn').onchange=e=>{S.settings.smart=e.target.checked;save(true);toast(e.target.checked?t('smartOnTip'):t('smartOffTip'))};
 $('#enhanceOn').onchange=e=>{S.settings.enhance=e.target.checked;save(true);toast(e.target.checked?t('enhanceOnTip'):t('enhanceOffTip'))};
 $('#btnCopyUrl').onclick=()=>{copyText(location.href);toast(t('openInBrowser'))};
 $('#chipModel').onclick=openModels;
@@ -4399,6 +4607,7 @@ $('#btnTest').onclick=testKey;
 $('#btnPaste').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(t){$('#inKey').value=t.trim();toast(t('pasted'))}else toast(t('clipEmpty'))}catch(e){toast(t('clipFail'))}};
 $('#btnLangZh').onclick=()=>setLang('zh');
 $('#btnLangEn').onclick=()=>setLang('en');
+$('#accentPick').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b)return;S.settings.accent=b.dataset.c;if(b.dataset.c==='native')S.settings.theme='light';save(true);applyTheme();toast(t('saved'))};
 $('#btnTheme').onclick=()=>{const o=['auto','light','dark'];S.settings.theme=o[(o.indexOf(S.settings.theme)+1)%3];save(true);applyTheme()};
 $('#btnClear').onclick=()=>{if(confirm(t('clearAsk'))){S.convs=[];S.current=null;save(true);renderAll();toast(t('cleared'))}};
 function openThink(){
