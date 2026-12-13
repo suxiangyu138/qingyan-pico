@@ -1,10 +1,10 @@
 {
   "version": "2.2.4",
-  "versionCode": 134,
+  "versionCode": 137,
   "url": "app-2.2.4.apk",
   "apkUrl": "https://suxiangyu.top/download/app-2.2.4.apk",
   "size": "约 2 MB",
   "requires": "Android 8.0 及以上",
   "updated": "2026-12-13",
-  "notes": "长代码默认展开与全屏；代码导出为源文件；手机换行电脑发送；界面文字与全选范围收紧；PDF 按回答标题命名"
+  "notes": "长代码展开与全屏；代码导出为源文件并支持改名；手机换行电脑发送；界面文字与全选收紧；PDF 按回答标题命名"
 }

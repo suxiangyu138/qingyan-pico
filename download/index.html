@@ -100,7 +100,7 @@ footer a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line
       <div class="row"><span>更新</span><b id="pDate">2026-11-19</b></div>
       <div class="row" style="border-bottom:0;padding-bottom:4px"><span>SHA-256</span><b>校验</b></div>
       <div class="sha">
-        <code id="sha">e4880285…76664cce</code>
+        <code id="sha">74b46325…a759d9f4</code>
         <button class="copy" id="copySha">复制</button>
       </div>
     </div>
@@ -183,7 +183,7 @@ document.getElementById('copyApp').addEventListener('click',function(){
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(ok).catch(fb)}else fb();
   function fb(){var a=document.createElement('textarea');a.value=u;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
 });
-var FULL_SHA='e4880285b3c6db06e12a3ba42f890fbfddea43e07c7b0805fc06d25776664cce';
+var FULL_SHA='74b46325c7a8609feabef4f8a0bce95344914ad88051b3d47c970a96a759d9f4';
 function shortSha(s){return s.slice(0,8)+'…'+s.slice(-8)}
 document.getElementById('sha').textContent=shortSha(FULL_SHA);
 document.getElementById('copySha').addEventListener('click',function(){
