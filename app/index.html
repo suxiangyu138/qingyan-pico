@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -39,7 +39,7 @@ html[data-theme="dark"]{
   --hl:inset 0 1px 0 rgba(255,255,255,.06);
   --accent:#5b8cff;--accent-ink:#0b0b0c;--c-com:#75757c;--c-str:#8fceac;--c-num:#d6a76a;--c-kw:#b3a6ea;--c-fn:#8fb0e8;--c-type:#6fd3df;--c-attr:#e0a075;--c-op:#9a9aa2;
 }
-html,body{height:100%;margin:0;overflow:hidden;position:fixed;inset:0;width:100%;-webkit-user-select:none;user-select:none}
+html,body{height:100%;margin:0;overflow:hidden;position:fixed;inset:0;width:100%;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
 input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text}
 .msg{ -webkit-user-select:none;user-select:none }
 .msg.selon .md,.msg.selon pre,.msg.selon code,.msg.selon .bubble{-webkit-user-select:text;user-select:text}
@@ -515,7 +515,8 @@ a.tile{text-decoration:none}
   #printRoot .codeblock{break-inside:auto;overflow:visible;border:1px solid #ddd}
   #printRoot .codeblock pre{max-height:none!important;overflow:visible!important;white-space:pre-wrap!important;word-break:break-word;padding:8px}
   #printRoot .codeblock pre code{white-space:pre-wrap!important;word-break:break-word;font-size:9.5pt;line-height:1.5}
-  #printRoot .codehead{display:none!important}
+  #printRoot .codehead{display:flex!important;justify-content:flex-start;border:0;padding:2px 0;font-size:8pt;color:#666;text-transform:uppercase}
+  #printRoot .codehead .ctools,#printRoot .codehead button{display:none!important}
   #printRoot .tablewrap{overflow:visible!important}
   #printRoot table{table-layout:fixed;word-break:break-word}
   #printRoot .actions,#printRoot .meta,#printRoot .sources,#printRoot .memsaved{display:none!important}
@@ -556,7 +557,7 @@ a.tile{text-decoration:none}
     <button class="iconbtn" id="btnMenu" aria-label="会话">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
-    <div class="title"><span id="chatTitle">轻言</span><span class="tsub" id="topVer">v2.2.5</span></div>
+    <div class="title"><span id="chatTitle">轻言</span><span class="tsub" id="topVer">v2.2.6</span></div>
     <button class="bal" id="balance" title="余额">¥—</button>
     <button class="iconbtn" id="btnIncog" aria-label="匿名对话">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 20L20 4"/></svg>
@@ -650,7 +651,7 @@ a.tile{text-decoration:none}
       <span data-i18n="about">关于作者</span>
       <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
     </button>
-    <div class="author"><span data-i18n="author">轻言 Pico</span> · <span id="verLabel">v2.2.5</span></div>
+    <div class="author"><span data-i18n="author">轻言 Pico</span> · <span id="verLabel">v2.2.6</span></div>
   </div>
 </aside>
 
@@ -720,6 +721,7 @@ a.tile{text-decoration:none}
     <button class="mini" id="btnCopyUrl" style="width:100%;margin-top:10px" data-i18n="copyUrl">复制本页地址</button>
   </div>
   <div class="field" style="color:var(--muted);font-size:12px;line-height:1.7" data-i18n="note">联网搜索、阅读链接、深度思考都由 DeepSeek 官方接口完成，不需要别的 Key。Key 和对话只存在本机浏览器，不经过任何第三方服务器。</div>
+  <button class="mini" id="btnResetSettings" style="width:100%;margin-top:10px">恢复默认设置</button>
   <div class="sheetfoot"><button class="primary" id="btnSave" data-i18n="save">保存</button></div>
 </div>
 
@@ -1021,7 +1023,8 @@ a.tile{text-decoration:none}
       <button data-f="fira" style="font-family:'Pico Fira',monospace">Fira Code</button>
     </div>
   </div>
-  <div class="sliderrow"><label data-i18n="uiScale">界面缩放</label><input type="range" id="uiScale" min="0.85" max="1.25" step="0.05"><output id="uiScaleOut"></output></div>
+  <div class="sliderrow"><label data-i18n="uiScale">界面缩放</label><input type="range" id="uiScale" min="0.5" max="1.5" step="0.05"><output id="uiScaleOut"></output></div>
+  <button class="mini" id="btnResetAppear" style="width:100%;margin-top:10px">恢复默认外观</button>
 </div>
 
 <div class="sheet" id="guideSheet">
@@ -1107,7 +1110,7 @@ a.tile{text-decoration:none}
   <div class="about-row"><b data-i18n="email">邮箱</b><a href="mailto:suxiangyu_dev@foxmail.com">suxiangyu_dev@foxmail.com</a><button class="copybtn" id="copyMail" data-i18n="copy">复制</button></div>
   <div class="about-row"><b>GitHub</b><a href="https://github.com/suxiangyu138" target="_blank" rel="noopener">suxiangyu138</a></div>
   <div class="about-row"><b>Gitee</b><a href="https://gitee.com/suxiangyu138" target="_blank" rel="noopener">suxiangyu138</a></div>
-  <div class="about-row"><b data-i18n="version">版本</b><span id="aboutVer">v2.2.5</span></div>
+  <div class="about-row"><b data-i18n="version">版本</b><span id="aboutVer">v2.2.6</span></div>
   <button class="mini" id="btnForceUpdate" style="width:100%;margin-top:10px" data-i18n="forceUpdate">刷新到最新版</button>
   <div class="about-note" id="bootInfo" style="font-size:10px;opacity:.7"></div>
   <div class="about-note" data-i18n="aboutNote">个人开发版本，与 DeepSeek 官方无关，仅供社区自用参考。有问题或建议，发邮件到 suxiangyu_dev@foxmail.com，或在仓库提 issue。</div>
@@ -1130,7 +1133,7 @@ a.tile{text-decoration:none}
 (function(){
 "use strict";
 const $=s=>document.querySelector(s);
-const APP_VER='2.2.5';
+const APP_VER='2.2.6';
 const T_BOOT=performance.now();
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 if(IS_IOS)document.documentElement.classList.add('ios');
@@ -1441,7 +1444,7 @@ function applyPerf(){
   document.documentElement.classList.add('perf');
 }
 function applyScale(){
-  const v=Number(S.settings.uiScale)||1;
+  const v=Math.max(0.5,Math.min(1.5,Number(S.settings.uiScale)||1));
   document.documentElement.style.setProperty('--ui',v);
 }
 function applyFonts(){
@@ -2272,6 +2275,47 @@ function buildDocx(markdown,title){
   ]);
 }
 
+
+function measureStyle(probe){
+  probe.style.cssText='width:180mm;height:auto;padding:0;overflow:visible;font-size:11.5pt;line-height:1.75;color:#000';
+  probe.querySelectorAll('.codehead').forEach(el=>{el.style.display='flex';el.style.justifyContent='flex-start';el.style.padding='2px 0';el.style.border='0';el.style.fontSize='8pt'});
+  probe.querySelectorAll('.codehead .ctools,.codehead button').forEach(el=>{el.style.display='none'});
+  probe.querySelectorAll('.codeblock').forEach(cb=>{cb.style.overflow='visible';cb.style.border='1px solid #ddd';cb.style.borderRadius='0';cb.style.margin='6pt 0'});
+  probe.querySelectorAll('pre').forEach(p=>{
+    p.style.maxHeight='none';p.style.overflow='visible';p.style.whiteSpace='pre-wrap';p.style.wordBreak='break-word';
+    p.style.fontSize='9pt';p.style.lineHeight='1.55';p.style.padding='6pt';p.style.background='#f7f7f8';p.style.border='1px solid #e2e2e4';
+  });
+  probe.querySelectorAll('code').forEach(c=>{c.style.fontSize='9.5pt'});
+  probe.querySelectorAll('h1').forEach(h=>{h.style.fontSize='18pt';h.style.margin='0 0 6px'});
+  probe.querySelectorAll('h2').forEach(h=>{h.style.fontSize='13pt';h.style.margin='16pt 0 6pt'});
+  probe.querySelectorAll('h3').forEach(h=>{h.style.fontSize='11.5pt';h.style.margin='10pt 0 4pt'});
+  probe.querySelectorAll('table').forEach(t=>{t.style.width='100%';t.style.tableLayout='fixed';t.style.borderCollapse='collapse';t.style.fontSize='9.5pt'});
+  probe.querySelectorAll('img').forEach(i=>{i.style.maxWidth='100%';i.style.height='auto'});
+}
+function splitTallCode(probe,contentH){
+  const blocks=[...probe.querySelectorAll('.codeblock')];
+  for(const cb of blocks){
+    const h=cb.getBoundingClientRect().height;
+    if(h<=contentH-40)continue;
+    const codeEl=cb.querySelector('pre code');
+    if(!codeEl)continue;
+    const lines=codeEl.textContent.split('\n');
+    if(lines.length<8)continue;
+    const lh=parseFloat(getComputedStyle(codeEl).lineHeight)||18;
+    const usable=Math.max(contentH-80,400);
+    const per=Math.max(12,Math.floor(usable/lh*0.65));
+    const langEl=cb.querySelector('.codelang')||cb.querySelector('.codehead span');
+    const lang=langEl?langEl.textContent:'';
+    const frag=document.createDocumentFragment();
+    for(let i=0;i<lines.length;i+=per){
+      const part=document.createElement('div');part.className='codeblock';
+      part.innerHTML='<div class="codehead"><span class="codelang">'+esc(lang)+'</span></div><pre><code>'+highlight(lines.slice(i,i+per).join('\n'))+'</code></pre>';
+      frag.appendChild(part);
+    }
+    cb.replaceWith(frag);
+  }
+}
+
 function buildPaged(title,meta,html){
   const box=document.createElement('div');
   box.style.cssText='position:fixed;left:-9999px;top:0;width:180mm;visibility:hidden';
@@ -2281,14 +2325,50 @@ function buildPaged(title,meta,html){
   probe.innerHTML=html;
   box.appendChild(probe);document.body.appendChild(box);
   const MM=3.7795, contentH=Math.floor((297-16-18)*MM)-6;
+  try{measureStyle(probe);splitTallCode(probe,contentH);measureStyle(probe)}catch(e){}
   const pages=[];let cur=[];let used=0;
-  const items=[...probe.children].map(el=>({html:el.outerHTML,tag:el.tagName,h:el.getBoundingClientRect().height+parseFloat(getComputedStyle(el).marginTop||0)+parseFloat(getComputedStyle(el).marginBottom||0)+4}));
+  const codeHtml=(lines,lang)=>'<div class="codeblock"><div class="codehead"><span class="codelang">'+esc(lang||'')+'</span></div><pre><code>'+highlight(lines.join('\n'))+'</code></pre></div>';
+  const items=[...probe.children].map(el=>{
+    const it={el,html:el.outerHTML,tag:el.tagName,h:el.getBoundingClientRect().height+parseFloat(getComputedStyle(el).marginTop||0)+parseFloat(getComputedStyle(el).marginBottom||0)+4};
+    if(el.classList&&el.classList.contains('codeblock')){
+      const c=el.querySelector('pre code');
+      if(c){
+        const lh=parseFloat(getComputedStyle(c).lineHeight)||18;
+        const le=el.querySelector('.codelang')||el.querySelector('.codehead span');
+        it.code={lines:c.textContent.split('\n'),lineH:lh,lang:le?le.textContent:''};
+      }
+    }
+    return it;
+  });
   const pushPage=()=>{if(cur.length){pages.push(cur);cur=[];used=0}};
-  for(const it of items){
+  const queue=items.slice();
+  while(queue.length){
+    let it=queue.shift();
     if(used+it.h>contentH&&cur.length){
       const last=cur[cur.length-1];
-      if(/^H[1-3]$/.test(last.tag)){cur.pop();used-=last.h;pages.push(cur);cur=[last];used=last.h;continue}
-      pushPage();
+      let splitCode=false;
+      if(it.code&&it.code.lines.length>8){
+        const avail=contentH-used-8;
+        const fit=Math.floor((avail-14)/it.code.lineH);
+        if(fit>=5&&fit<it.code.lines.length){
+          const head=it.code.lines.slice(0,fit),rest=it.code.lines.slice(fit);
+          const ph=fit*it.code.lineH+14;
+          cur.push({html:codeHtml(head,it.code.lang),tag:'DIV',h:ph});used+=ph;
+          queue.unshift({el:null,html:codeHtml(rest,it.code.lang),tag:'DIV',h:rest.length*it.code.lineH+14,code:{lines:rest,lineH:it.code.lineH,lang:it.code.lang}});
+          splitCode=true;
+        }
+      }
+      if(splitCode)continue;
+      if(/^H[1-3]$/.test(last.tag)){
+        const carry=[];
+        while(cur.length&&/^H[1-3]$/.test(cur[cur.length-1].tag)){
+          const x=cur.pop();used-=x.h;carry.unshift(x);
+        }
+        if(cur.length)pages.push(cur);
+        cur=carry;used=carry.reduce((n,x)=>n+x.h,0);
+      }else{
+        pushPage();
+      }
     }
     cur.push(it);used+=it.h;
   }
@@ -2772,22 +2852,59 @@ function pdfFileName(title){
   const base=String(title||'').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,40);
   return base||'轻言导出';
 }
-function exportPdf(){
+
+async function renderMermaidHtml(html){
+  try{
+    const ok=await ensureMermaid();
+    if(!ok)return html;
+    const box=document.createElement('div');box.innerHTML=html;
+    const blocks=[...box.querySelectorAll('.mermaid-block')];
+    for(const n of blocks){
+      const src=n.getAttribute('data-src')||'';
+      const tries=[src,mermaidFix(src)].filter((v,i,a)=>v&&a.indexOf(v)===i);
+      let done=false;
+      for(const code of tries){
+        try{
+          const r=await mermaid.render('pm'+Math.random().toString(36).slice(2,9),code);
+          const wrap=document.createElement('div');wrap.className='mermaid-block ok';
+          wrap.innerHTML=r.svg;
+          n.replaceWith(wrap);done=true;break;
+        }catch(e){}
+      }
+      if(!done&&src){
+        const pre=document.createElement('pre');pre.textContent=src;n.replaceWith(pre);
+      }
+    }
+    try{cleanMermaidBombs()}catch(e){}
+    return box.innerHTML;
+  }catch(e){return html}
+}
+
+async function exportPdf(){
   if(!exportMsg)return;
   const m=exportMsg;closeAll();
   const root=document.createElement('div');root.id='printRoot';
   const src=String(m.content||'');
-  const hm=src.match(/^\s*#{1,6}\s+([^\n]+)/);
-  let ansTitle=hm?hm[1]:'';
-  if(!ansTitle){
-    const line=src.split('\n').map(x=>x.trim()).find(x=>x&&!/^[|>\-*]/.test(x))||'';
-    ansTitle=line.replace(/[*_`#]+/g,'').trim();
+  const lines=src.split('\n').map(x=>x.trim()).filter(Boolean);
+  let ansTitle='';
+  const first=lines[0]||'';
+  if(/^#{1,6}\s+/.test(first))ansTitle=first.replace(/^#{1,6}\s+/,'');
+  else if(/^\*\*[^*]+\*\*$/.test(first))ansTitle=first.replace(/\*\*/g,'');
+  else{
+    const line=lines.find(x=>!/^[|>\-*]/.test(x))||'';
+    ansTitle=line;
   }
-  ansTitle=ansTitle.slice(0,40);
+  ansTitle=ansTitle.replace(/[*_`#]+/g,'').trim().slice(0,40);
   const convTitle=((cur()&&cur().title)||t('exportTitle')||'导出').trim();
   const docTitle=ansTitle||convTitle;
-  const body=src.replace(/^\s*#{1,3}\s+[^\n]*\n+/,'');
-  try{root.innerHTML=buildPaged(docTitle,'',md(body).html)}
+  let body=src.replace(/^\s*#{1,3}\s+[^\n]*\n+/,'');
+  const firstLine=src.split('\n')[0]||'';
+  if(/^\s*\*\*[^*\n]+\*\*\s*$/.test(firstLine))body=src.replace(/^\s*\*\*[^*\n]+\*\*\s*\n+/,'');
+  try{
+    let html=md(body).html;
+    html=await renderMermaidHtml(html);
+    root.innerHTML=buildPaged(docTitle,'',html);
+  }
   catch(e){root.innerHTML='<pre>'+esc(m.content||'')+'</pre>'}
   document.body.appendChild(root);
   const cleanup=()=>{try{root.remove()}catch(e){}};
@@ -4247,12 +4364,29 @@ $('#mask').onclick=()=>{
 };
 $('#balance').onclick=()=>loadBalance(true);
 function openAppear(){
-  const m=S.settings.fsMsg||13.5,c=S.settings.fsCode||12.5,u=Number(S.settings.uiScale)||1;
+  const m=S.settings.fsMsg||13.5,c=S.settings.fsCode||12.5,u=Math.max(0.5,Math.min(1.5,Number(S.settings.uiScale)||1));
   applyCodeFont();
   $('#fsMsg').value=m;$('#fsCode').value=c;$('#uiScale').value=u;
   $('#fsMsgOut').textContent=m+'px';$('#fsCodeOut').textContent=c+'px';$('#uiScaleOut').textContent=u.toFixed(2)+'×';
   $('#appearSheet').classList.add('show');$('#mask').classList.add('show');
 }
+$('#btnResetAppear').onclick=()=>{
+  S.settings.fsMsg=13.5;S.settings.fsCode=12.5;S.settings.uiScale=1;S.settings.codeFont='system';S.settings.codeExpand=false;
+  save(true);applyFonts();applyScale();applyCodeExpand();
+  const m=13.5,c=12.5,u=1;
+  $('#fsMsg').value=m;$('#fsCode').value=c;$('#uiScale').value=u;
+  $('#fsMsgOut').textContent=m+'px';$('#fsCodeOut').textContent=c+'px';$('#uiScaleOut').textContent=u.toFixed(2)+'×';
+  applyCodeFont();
+  toast('已恢复默认外观');
+};
+$('#btnResetSettings').onclick=()=>{
+  if(!confirm('恢复默认设置？除 API Key 外的所有设置会回到初始值，对话与记忆不受影响。'))return;
+  const key=S.settings.apiKey,on=S.settings.onboarded;
+  S.settings=Object.assign({},DEF.settings,{apiKey:key,onboarded:on!==false});
+  save(true);applyTheme();applyFonts();applyScale();applyCodeExpand();applyLang();
+  if($('#sheet').classList.contains('show'))openSettings();
+  toast('已恢复默认设置');
+};
 $('#btnAppearance').onclick=()=>{closeSheets();openAppear()};
 function openGuide(){closeSheets();$('#guideSheet').classList.add('show');$('#mask').classList.add('show')}
 $('#btnHelp').onclick=openGuide;
@@ -4336,7 +4470,7 @@ document.querySelectorAll('#fontPick button').forEach(b=>b.onclick=()=>{
 });
 $('#fsMsg').oninput=e=>{S.settings.fsMsg=Number(e.target.value);$('#fsMsgOut').textContent=S.settings.fsMsg+'px';applyFonts();save()};
 $('#fsCode').oninput=e=>{S.settings.fsCode=Number(e.target.value);$('#fsCodeOut').textContent=S.settings.fsCode+'px';applyFonts();save()};
-$('#uiScale').oninput=e=>{S.settings.uiScale=Number(e.target.value);$('#uiScaleOut').textContent=S.settings.uiScale.toFixed(2)+'×';applyScale();save()};
+$('#uiScale').oninput=e=>{S.settings.uiScale=Math.max(0.5,Math.min(1.5,Number(e.target.value)||1));$('#uiScaleOut').textContent=S.settings.uiScale.toFixed(2)+'×';applyScale();save()};
 $('#editCancel').onclick=()=>{editing=null;closeAll()};
 $('#editSend').onclick=submitEdit;
 $('#btnSettings').onclick=()=>{closeSheets();openSettings();$('#curUrl').textContent=location.href};
@@ -5007,6 +5141,8 @@ $('#msgs').addEventListener('click',e=>{
 $('#input').addEventListener('input',syncInputPh);
 $('#input').addEventListener('focus',syncInputPh);
 $('#input').addEventListener('blur',syncInputPh);
+document.addEventListener('gesturestart',e=>e.preventDefault());
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 document.addEventListener('pointerdown',e=>{
   const m=e.target.closest&&e.target.closest('.msg');
   document.querySelectorAll('.msg.selon').forEach(x=>{if(x!==m)x.classList.remove('selon')});
